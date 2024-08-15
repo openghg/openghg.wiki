@@ -1,3 +1,3 @@
 OpenGHG Architecture
-- [Use cases](Use cases)
+- [Use cases](https://github.com/openghg/openghg/wiki/Use-cases)
 - [Glossary](Glossary)
