@@ -5,9 +5,10 @@
 - Researchers (currently mostly at UoB)
   - Modelling: e.g. using data to run inversions
   - Storing data
-- Maintainers
+- Data maintainers
   - Add/update data
-- Data providers:
+- Developers
+- Data providers
   - external data sources: NAME, ICOS, EDGAR, CAMS, etc. (too passive to be considered "actor"?)
   - DECC network: storing/curating data, releasing obs pack
 - OpenGHG Inversions depends on OpenGHG
