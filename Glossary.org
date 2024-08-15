@@ -1,0 +1,59 @@
+#+title: OpenGHG Glossary
+
+A list of terms used in OpenGHG.
+
+* Datasource
+Collection of data that is extensible along time (or other) dimensions.
+- Identified by /metadata/
+- Metadata provided with new data is used to determine if the new data belongs to an existing datasource, or should be a new datasource.
+
+* Categorising
+Deciding if new data belongs to an existing datasource, or should be stored in a new datasource.
+- Synonyms: distinguishing, defining, classifying
+
+* Metastore
+
+* Object store
+
+* Metadata
+Data used to describe datasources
+- Stored as key-value pairs
+- Homonyms: "metadata" could also mean any collection of key-value pairs, or any data that describes other data.
+
+* Categorising metadata
+Metadata used to categorise new data
+
+* Informational metadata
+Metadata use to provide information about data, or to facilitate searching, but /not/ used to categorise data.
+- e.g. tags, comments, informational key-value pairs
+  
+* Keys
+Keys in metadata key-value pairs
+- Synonyms: metakeys
+
+* Metakey config
+Config file listing metakeys (i.e. keys) used for categorising data
+
+* Data source
+Source of the data
+- e.g. "AGAGE", "NAME", "EDGAR"
+- Synonyms: data format (?)
+- Homonyms: "datasource"
+
+* Data type
+Type of data
+- e.g. "surface", "flux", "boundary conditions", "footprints"
+- Homonyms: "data type" in the general sense (~int~, ~float~, ~str~, etc.)
+
+* Data classes
+Class associated with a particular data type
+- e.g. ~Surface~, ~Column~, ~Flux~
+- Homonyms: Python ~dataclass~
+
+* Parser
+Function that converts raw data (from external source) to format that matches OpenGHG data schema
+- May also extract metadata from raw data
+- May alter attributes of data
+
+* Data schema
+Dimension and data variables that must be present in data for a particular data type
