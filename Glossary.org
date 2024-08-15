@@ -1,5 +1,3 @@
-#+title: OpenGHG Glossary
-
 A list of terms used in OpenGHG.
 
 * Datasource
