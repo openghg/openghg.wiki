@@ -1,0 +1,123 @@
+
+* Background on metadata
+** What do we use metadata for?
+1. categorising data (i.e. "defining datasources")
+2. searching for data
+3. information about data
+4. data attributes (like 3, but handled differently, must adhere to standards)
+
+** Where does metadata come from?
+- user input (via "standardise")
+- extracted from data by parser
+- external data (~openghg_defs~)
+- data attributes (part of parsing?)
+- existing metadata from datasources (currently, we always )
+
+* Improving how we use metadata
+** What is our goal?
+- Finer control over how data is grouped
+- Tagging data for easy searching
+- Adding comments to data
+
+** Requirements
+- if users want data to be distinguished in a certain way, it should be possible
+- it should be possible to retrieve each datasource uniquely
+- it should be difficult to accidentally group data together (it is possible to combine data later, but usually impossible to split it apart)
+
+** It would be nice if...
+- Adding new keys to distinguish data should be easy (e.g. changes can be made from the user API, possibly automatically through ~standardise~)
+- Arbitrary "informational" metadata (e.g. "tags", "comments") can be added, but won't change the categorisation of data
+- We should avoid accidentally grouping data together that should not be grouped together (i.e. veer towards being too fine-grained, rather than too coarse-grained)
+- Users should not have to specify every "categorising" type of metadata
+- We pre-empted problems due to misspellings
+- It is clear to the user what different items of metadata will be used for (categorising or just for search/info?)
+
+** Problems
+- How do we ensure we have "enough" metadata to store and retrieve something?
+  - Currently: using "required" keys; "optional" keys will be used if present; sometimes only a certain number of "required" keys must be present
+  - Minimum requirement: that the data can be retrieved uniquely?
+    - what if we only give "site" for surface obs? If other obs for that site are added, including an inlet and species. This is just the "subset" problem... but it seems undesirable.
+    - On the other hand, this is a very "natural" set up.
+- What if two datasources (A and B) have all of the same "categorising metadata", but B has an additional piece of metadata? How do we retrieve A and B? ("subset" problem)
+  - need "negative" lookup: i.e. can specify that we want results where a key is *not* present.
+  - "negative" lookup might need to be by default in some settings (standardising? retrieval?), and only by specification in other settings (e.g. search)
+- What if data is accidentally stored in a separate/new datasource?
+- What if a new type of "categorising" metadata is added after data is already in the store? (same as "subset" problem?)
+- How should new "categorising" metadata be specified?
+  - we've decided on using a config file
+- How can users pass "categorising" metadata separately from "informational" metadata?
+
+
+* Improving how metadata is handled in the code
+
+* Refactorings
+** ~BaseStore~ children ~read_file~ after parser applied
+** ~read_file~ kwargs, most named arguments go through ~standardise~?
+** standardise functions
+- use ~locals~ to pass arguments on to generic ~standardise~?
+
+* TODO Sort out Gareth's PR 983
+Issues:
+- prior to this PR, ~optional_metadata~ was added to the metadata returned from the parser, so it /could/ be used for data source lookup if optional metadata was specified via ... ~optional_metadata~. (But it could not be used to specify "required" metadata)
+- we now want "info" that is not used to do datasource lookup
+  - solution: add info at standardise level?
+- we (might) want users to be able to add "categorising" metadata on the fly
+  - this means that context is necessary to determine what is "categorising" (i.e. config is not enough)
+  - or... it means we need to add these new categorising keys to the config
+- All subclasses of ~BaseStore~ and all "standardise" functions need to be updated to make these changes.
+- Different subclasses of ~BaseStore~ process metadata differently:
+  - ~flux~ has optional keys; the other classes don't
+  - some classes (just ~flux~?) have "transform" pathway
+  - there is also the "retrieve" pathway
+
+NOTE: I rolled this PR back to a point where it does (roughly) the minimum required to use the config file.
+** TODO add code for reading categorising keys from config
+- [X] add/use config for ~flux_timeseries~
+- [X] remove old commented out required keys
+- [X] write PR message summarising current state of metadata processing
+- [ ] write issue with next steps
+** TODO remaining metadata tasks
+- [ ] update ~Flux.transform_data~
+** TODO fix how optional/informative metadata is processed
+- currently ~optional_metadata~ does both jobs, we want to split this out
+- tests need to change: e.g. ~test_standardise_footprints_different_datasources~
+** TODO summarise existing state
+- categorising metadata is determined solely by the ("metakeys" in the) config file
+- all of ~optional_metadata~ is combined with the metadata output by the parser (~optional_metadata~ overwrites what comes out of the parser)
+- any "optional metakeys" found in ~optional_metadata~ will be used for datasource lookup (so remainder of ~optional_metadata~ is "informational")
+- an error is raised by ~BaseStore.get_lookup_keys~ if any key in ~optional_metadata~ is a required metakey (as defined by the config)
+- For flux and flux timeseries, the keyword arguments from ~standardise_...~ that are optional /for the parser/ will overwrite items with the same keys in ~optional_metadata~
+
+In summary: informational metadata and "optional" categorising metadata can both be passed through the ~optional_metadata~ argument, but ~optional_metadata~ cannot conflict with the "required metakeys" defined in the config. Categorising metadata is determined (solely) by the metakeys config file.
+
+
+* TODO make methods (and CLI?) for modifying config file
+* TODO extract repeated code for metadata handling from subclasses of ~BaseStore~
+This code needs to be modified in each subclass in order for the handling of metadata to be changed.
+--> use "group related code" type refactor
+* TODO add option for passing additional categorising keys via kwargs
+Two options:
+1. anything passed by kwargs is used for categorising
+   - easy for user to add more keys
+   - issues:
+     - user might misspell key, no way to check
+     - need to track origin of metadata (i.e. kwargs) in order to know if it should be used for categorising
+2. anything passed by kwargs must be specified in the config
+   - this adds a barrier for the user
+   - need to have a convenient way to add extra keys
+   - simplifies logic because we can rely on the config to know what info is needed for categorising
+* TODO parser organisation
+- function to get list of required parameters (alternatively, use kwargs, raise value errors?)
+- function to display what parameters are needed for a given source format
+- attribute parsing? (could happen afterwards)
+* TODO Centralise metadata processing
+* Random related ideas
+- one metastore, with "data type" as a key (would probably need to use mongo db to avoid concurrency issues
+- ~ObsData~ etc. object should have methods for processing
+  - then e.g. ~get_obs_surface~ could be something like: ~SearchResults.retrieve().rename_to_mf().resample(averaging_period)~
+- Increased search flexibility:
+  - using lists for "or" (already done in ~search~)
+  - using dicts for "and" (already done in ~search~?)
+- How should data that covers a period be stored?
+  - Also, can we use pandas' functionality to replace some of our code?
+  - Is there CF (or other) guidance on this?
