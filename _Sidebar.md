@@ -2,3 +2,4 @@ OpenGHG Architecture
 - [Metadata](https://github.com/openghg/openghg/wiki/Metadata)
 - [Use cases](https://github.com/openghg/openghg/wiki/Use-cases)
 - [Glossary](Glossary)
+- [Meeting notes](Architecture-meeting)
