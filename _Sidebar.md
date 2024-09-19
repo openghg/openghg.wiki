@@ -6,7 +6,7 @@ OpenGHG
   - [Glossary](Glossary)
   - [Meeting notes](Architecture-meeting)
 - [Topics](Topics)
-  - [Surface parse functions)(Surface-parse-functions)
+  - [Surface parse functions](Surface-parse-functions)
 - [User guide](User-guide)
 - [Workflow ideas](Workflow-ideas)
 
