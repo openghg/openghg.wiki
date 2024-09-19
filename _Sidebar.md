@@ -6,4 +6,4 @@ OpenGHG
   - [Glossary](Glossary)
   - [Meeting notes](Architecture-meeting)
 - [Topics](Topics)
-- [User guide](OpenGHG-user-guide)
+- [User guide](User-guide)
