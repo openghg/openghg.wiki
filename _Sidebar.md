@@ -7,5 +7,5 @@ OpenGHG
   - [Meeting notes](Architecture-meeting)
 - [Topics](Topics)
 - [User guide](User-guide)
-- [Workflow ideas)(Workflow ideas)
+- [Workflow ideas)(Workflow-ideas)
 
