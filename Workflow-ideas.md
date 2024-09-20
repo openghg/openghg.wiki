@@ -12,4 +12,4 @@ This should run as:
  - on push - run tests, docs and check build works
  - on tag matching to "*.*.*" (or chosen regex) - run tests, docs and check build works (via workflow_call) THEN run publishing steps
  - can manually trigger the workflow to run tests, docs and check build works (via workflow_dispatch)
- - can manually trigger the workflow to run tests, docs and check build works (via workflow_call) THEN run publishing steps
+ - can manually trigger the workflow to run tests, docs and check build works (via workflow_call) THEN run publishing steps (via workflow_dispatch)
