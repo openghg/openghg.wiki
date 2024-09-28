@@ -1,6 +1,7 @@
 OpenGHG
 - [Architecture](OpenGHG-Architecture)
   - [Dependencies](dependencies)
+  - [Architecture-Metadata]
   - [Metadata](https://github.com/openghg/openghg/wiki/Metadata)
   - [Use cases](https://github.com/openghg/openghg/wiki/Use-cases)
   - [Glossary](Glossary)
