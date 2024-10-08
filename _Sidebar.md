@@ -9,6 +9,8 @@ OpenGHG
 - [Topics](Topics)
   - [Surface parse functions](Surface-parse-functions)
   - [Search](Search)
+  - [Object store](Object-store)
+    - [Options for adding data](Adding-data)
 - [User guide](User-guide)
 - [Workflow ideas](Workflow-ideas)
 
