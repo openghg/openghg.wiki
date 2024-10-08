@@ -11,6 +11,7 @@ OpenGHG
   - [Search](Search)
   - [Object store](Object-store)
     - [Options for adding data](Adding-data)
+  - [Time periods and time series frequencies](Time-periods-frequencies)
 - [User guide](User-guide)
 - [Workflow ideas](Workflow-ideas)
 
