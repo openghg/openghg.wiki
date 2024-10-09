@@ -12,6 +12,7 @@ OpenGHG
   - [Object store](Object-store)
     - [Options for adding data](Adding-data)
   - [Time periods and time series frequencies](Time-periods-frequencies)
+  - [Measurement Uncertainties](Measurement-uncertainties)
 - [User guide](User-guide)
 - [Workflow ideas](Workflow-ideas)
 
