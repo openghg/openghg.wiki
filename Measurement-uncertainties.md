@@ -16,7 +16,7 @@ One option could be to assign a default uncertainty, such as 2% or twice the mea
 There should be a strong warning or error in the parser function if we try to standardize data without associated uncertainties. A default uncertainty argument could be added to the parser function for cases where it's missing.
 
 ### Dealing with initial `mf_variability` When an Averaging Period is Applied
-If `mf_variability`` already exists in the dataset but an averaging period is used, the current approach is to drop the initial value and recalculate based on the averaging period (using standard deviation, to check).
+If `mf_variability` already exists in the dataset but an averaging period is used, the current approach is to drop the initial value and recalculate based on the averaging period (using standard deviation, to check).
 
 ## Related Github issues
 - Inversions issue 212: [`mf_error` from repeatability and variability](https://github.com/openghg/openghg_inversions/issues/212)
