@@ -26,7 +26,6 @@
     1.  [Renaming](#org29a6b2b)
     2.  [Modifying attributes](#org33ac150)
     3.  [Sorting the data](#orge2968d1)
-6.  [Flow chart](#orgadd9f29)
 
 
 
