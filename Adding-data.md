@@ -1,44 +1,44 @@
 
 # Table of Contents
 
-1.  [Introduction](#org729cba6)
-    1.  [Problem description](#orgb6113ae)
-    2.  [Versioning](#org010b9e8)
-        1.  [Implementation/status](#org4c9ce89)
-        2.  [Principles](#org35f1683)
-        3.  [Additional functionality](#org031bbeb)
-    3.  [Hashing data files](#org7d0dc58)
-2.  [Related github issues](#orgf5b00f6)
-    1.  [How should `Datasource` handle new data being added?](#org42e312c)
-    2.  [Implement &ldquo;insert&rdquo; or &ldquo;combine&rdquo; case for adding new data](#org536229f)
-3.  [User scenarios](#orga281952)
-    1.  [No previous datasource, new data added](#orgeb37d49)
-    2.  [Previous datasource, new data added, no overlapping times](#org7784e3f)
-    3.  [Previous datasource, new data added, times overlap](#orgcd8ead1)
-        1.  [Case 1: error on overlap](#org15a36ab)
-        2.  [Case 2: only add non-overlapping new data (if any)](#org8e6fc26)
-        3.  [Case 3: overwrite existing data](#orgc2b78c0)
-    4.  [New data added, file hash previously seen](#org5974432)
-    5.  [Multiple additions are made to an existing datasource](#org44ec0b0)
-4.  [Reasons data might not be added](#org7cd3401)
-5.  [Modifying datasources for reasons other than adding overlapping data](#org7d3e324)
-    1.  [Renaming](#orgd72d231)
-    2.  [Modifying attributes](#org229e6a4)
-    3.  [Sorting the data](#orge957b9f)
-6.  [Flow charts](#org41d2450)
-    1.  [Current configuration](#org766b87b)
-        1.  [File hashing](#orgdc05580)
-        2.  [Determining if a new version is needed](#orge33d376)
-        3.  [What does datasource do with `if_exists` and `new_version`?](#org71657c3)
-    2.  [Proposal](#orgf4c703b)
-7.  [Proposals](#org128db08)
-    1.  [Summary of current options](#org905452a)
-    2.  [Issues](#orgb5bfc61)
-    3.  [Proposal](#org86e7c1a)
+1.  [Introduction](#orgca31243)
+    1.  [Problem description](#orgfaf16eb)
+    2.  [Versioning](#org404c75a)
+        1.  [Implementation/status](#org4c67dcb)
+        2.  [Principles](#org0525d21)
+        3.  [Additional functionality](#org43fd922)
+    3.  [Hashing data files](#org876d77e)
+2.  [Related github issues](#org0d59a58)
+    1.  [How should `Datasource` handle new data being added?](#org6ee9f64)
+    2.  [Implement &ldquo;insert&rdquo; or &ldquo;combine&rdquo; case for adding new data](#org97c7fae)
+3.  [User scenarios](#orgc444963)
+    1.  [No previous datasource, new data added](#org09519ac)
+    2.  [Previous datasource, new data added, no overlapping times](#org8f9ecf9)
+    3.  [Previous datasource, new data added, times overlap](#org2d8a4f6)
+        1.  [Case 1: error on overlap](#orgb073d18)
+        2.  [Case 2: only add non-overlapping new data (if any)](#org018b4ca)
+        3.  [Case 3: overwrite existing data](#org9f704e7)
+    4.  [New data added, file hash previously seen](#org46ed27b)
+    5.  [Multiple additions are made to an existing datasource](#org72557a1)
+4.  [Reasons data might not be added](#orga16929f)
+5.  [Modifying datasources for reasons other than adding overlapping data](#org6d0d24b)
+    1.  [Renaming](#org480c0b8)
+    2.  [Modifying attributes](#org80e92f2)
+    3.  [Sorting the data](#org1cb8453)
+6.  [Flow charts](#org303ac00)
+    1.  [Current configuration](#org1d7ca03)
+        1.  [File hashing](#org94cec65)
+        2.  [Determining if a new version is needed](#org1d6f302)
+        3.  [What does datasource do with `if_exists` and `new_version`?](#orgd7d3ae6)
+    2.  [Proposal](#org87e808e)
+7.  [Proposals](#orge63c514)
+    1.  [Summary of current options](#org6b33d83)
+    2.  [Issues](#org232b68a)
+    3.  [Proposal](#orga129be2)
 
 
 
-<a id="org729cba6"></a>
+<a id="orgca31243"></a>
 
 # Introduction
 
@@ -48,7 +48,7 @@ To add data to the object store, we must determine which datasource the data bel
 Currently, all datasources are time series, so extending/modifying data always happens along the time axis/dimension.
 
 
-<a id="orgb6113ae"></a>
+<a id="orgfaf16eb"></a>
 
 ## Problem description
 
@@ -74,14 +74,14 @@ For instance:
     -   technically, these two concepts are different, but that is a different subject
 
 
-<a id="org010b9e8"></a>
+<a id="org404c75a"></a>
 
 ## Versioning
 
 *Versions* track the history of a single data source.
 
 
-<a id="org4c9ce89"></a>
+<a id="org4c67dcb"></a>
 
 ### Implementation/status
 
@@ -95,7 +95,7 @@ For instance:
     -   Google&rsquo;s &ldquo;tensorstore&rdquo; has this ability too: [optionally-cooperative distributed B+ tree](https://google.github.io/tensorstore/kvstore/ocdbt/index.html#storage-format) Key-Value store driver creates a new version on every write (and makes this manageable somehow)
 
 
-<a id="org35f1683"></a>
+<a id="org0525d21"></a>
 
 ### Principles
 
@@ -110,7 +110,7 @@ For instance:
 -   Typically, we want to retain the existing data, with modifications, in the new version. However, we may want to allow creating a new version &ldquo;from scratch&rdquo;. (Currently, this is usually what happens when a large number of problems need to be fixed, except the old data is deleted first.)
 
 
-<a id="org031bbeb"></a>
+<a id="org43fd922"></a>
 
 ### Additional functionality
 
@@ -120,7 +120,7 @@ For instance:
     -   What happens when we roll back? One option is to increment the current version number, and then copy a previous
 
 
-<a id="org7d0dc58"></a>
+<a id="org876d77e"></a>
 
 ## Hashing data files
 
@@ -131,26 +131,26 @@ For instance:
     -   The hashing functionality is not totally reliable, so sometimes &ldquo;previously seen&rdquo; data is not actually in the object store.
 
 
-<a id="orgf5b00f6"></a>
+<a id="org0d59a58"></a>
 
 # Related github issues
 
 
-<a id="org42e312c"></a>
+<a id="org6ee9f64"></a>
 
 ## How should `Datasource` handle new data being added?
 
 Link: [Issue 591](https://github.com/openghg/openghg/issues/591)
 
 
-<a id="org536229f"></a>
+<a id="org97c7fae"></a>
 
 ## Implement &ldquo;insert&rdquo; or &ldquo;combine&rdquo; case for adding new data
 
 Link: [Issue 881](https://github.com/openghg/openghg/issues/881)
 
 
-<a id="orga281952"></a>
+<a id="orgc444963"></a>
 
 # User scenarios
 
@@ -160,7 +160,7 @@ Note:
 -   The &ldquo;steps&rdquo; outlined here are not necessarily what happens in the code; they are a mix of checks made and post-conditions
 
 
-<a id="orgeb37d49"></a>
+<a id="org09519ac"></a>
 
 ## No previous datasource, new data added
 
@@ -168,7 +168,7 @@ Note:
 -   create version 1
 
 
-<a id="org7784e3f"></a>
+<a id="org8f9ecf9"></a>
 
 ## Previous datasource, new data added, no overlapping times
 
@@ -177,19 +177,19 @@ Note:
 -   keep current version
 
 
-<a id="orgcd8ead1"></a>
+<a id="org2d8a4f6"></a>
 
 ## Previous datasource, new data added, times overlap
 
 
-<a id="org15a36ab"></a>
+<a id="orgb073d18"></a>
 
 ### Case 1: error on overlap
 
 Raising an error if overlap is detected is a safe default.
 
 
-<a id="org8e6fc26"></a>
+<a id="org018b4ca"></a>
 
 ### Case 2: only add non-overlapping new data (if any)
 
@@ -203,7 +203,7 @@ Steps:
 -   keep current version (since this operation is non-destructive)
 
 
-<a id="orgc2b78c0"></a>
+<a id="org9f704e7"></a>
 
 ### Case 3: overwrite existing data
 
@@ -218,7 +218,7 @@ Steps:
     -   keep current version
 
 
-<a id="org5974432"></a>
+<a id="org46ed27b"></a>
 
 ## New data added, file hash previously seen
 
@@ -226,7 +226,7 @@ Steps:
 -   if the `force` flag is set to `True`, we currently add the data to a new version
 
 
-<a id="org44ec0b0"></a>
+<a id="org72557a1"></a>
 
 ## Multiple additions are made to an existing datasource
 
@@ -239,19 +239,19 @@ This could happen if:
 Ideally, this would result in the same state as adding all of the data at the same time, but Zarr stores data in the order it is received, so data added out of order will be stored that way. (Does this apply within a single chunk?)
 
 
-<a id="org7cd3401"></a>
+<a id="orga16929f"></a>
 
 # Reasons data might not be added
 
 -   missing data (or varying time periods) could raise an error unless `continuous=False` in `standardise_`
 
 
-<a id="org7d3e324"></a>
+<a id="org6d0d24b"></a>
 
 # Modifying datasources for reasons other than adding overlapping data
 
 
-<a id="orgd72d231"></a>
+<a id="org480c0b8"></a>
 
 ## Renaming
 
@@ -263,12 +263,12 @@ Ideally, this would result in the same state as adding all of the data at the sa
 -   we might want to copy the store and create a new version if traceability is important here
 
 
-<a id="org229e6a4"></a>
+<a id="org80e92f2"></a>
 
 ## Modifying attributes
 
 
-<a id="orge957b9f"></a>
+<a id="org1cb8453"></a>
 
 ## Sorting the data
 
@@ -279,24 +279,24 @@ Zarr stores the time coordinates as it receives them, so data added out of order
 -   [ ] check: is the data in a single chunk sorted?
 
 
-<a id="org41d2450"></a>
+<a id="org303ac00"></a>
 
 # Flow charts
 
 
-<a id="org766b87b"></a>
+<a id="org1d7ca03"></a>
 
 ## Current configuration
 
 
-<a id="orgdc05580"></a>
+<a id="org94cec65"></a>
 
 ### File hashing
 
 ![img](adding_data1.png)
 
 
-<a id="orge33d376"></a>
+<a id="org1d6f302"></a>
 
 ### Determining if a new version is needed
 
@@ -306,7 +306,7 @@ sets `if_exists` to `"new"`.
 ![img](new_version5.png)
 
 
-<a id="org71657c3"></a>
+<a id="orgd7d3ae6"></a>
 
 ### What does datasource do with `if_exists` and `new_version`?
 
@@ -318,23 +318,26 @@ Notes:
 -   &ldquo;combine data somehow&rdquo; doesn&rsquo;t allow for resolving conflicts
 
 
-<a id="orgf4c703b"></a>
+<a id="org87e808e"></a>
 
 ## Proposal
+
+If we add a new flag `write_new_data_only`, the logic will look like this:
 
 ![img](proposal.png)
 
 What happens in the remaining cases depends on whether there are conflicts between the new and existing data.
+This expands the current options by allowing the use to specify how data is combined.
 
 ![img](proposal2.png)
 
 
-<a id="org128db08"></a>
+<a id="orge63c514"></a>
 
 # Proposals
 
 
-<a id="org905452a"></a>
+<a id="org6b33d83"></a>
 
 ## Summary of current options
 
@@ -362,7 +365,7 @@ What happens in the remaining cases depends on whether there are conflicts betwe
         -   if `force` is True, then `if_exists` is set to &ldquo;new&rdquo;, so `new_version` will be True
 
 
-<a id="orgb5bfc61"></a>
+<a id="org232b68a"></a>
 
 ## Issues
 
@@ -385,7 +388,7 @@ What happens in the remaining cases depends on whether there are conflicts betwe
 -   I like `new_version` better than `save_current`, since it more directly describes what is happening
 
 
-<a id="org86e7c1a"></a>
+<a id="orga129be2"></a>
 
 ## Proposal
 
