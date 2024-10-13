@@ -1,16 +1,17 @@
 
 # Table of Contents
 
-1.  [Goals](#orgaf5d6da)
-2.  [Ideas](#org9c4a9c8)
-    1.  [Simple versioning: multiple copies of the data](#orgc6b8612)
-        1.  [combining versions](#org3b02c79)
-    2.  [Efficient versioning with indirection](#orgabe9cf9)
-    3.  [Versioning as a layer on top of storage](#orgc24d48e)
+1.  [Goals](#org5b75094)
+2.  [Ideas](#org45dac83)
+    1.  [Simple versioning: multiple copies of the data](#orgdee6f18)
+        1.  [combining versions](#orgdf12b2e)
+    2.  [Efficient versioning with indirection](#org593df1d)
+    3.  [Versioning as a layer on top of storage](#orgfd520cc)
+    4.  [Versioning by keeping deltas](#org0e1cf23)
 
 
 
-<a id="orgaf5d6da"></a>
+<a id="org5b75094"></a>
 
 # Goals
 
@@ -21,12 +22,12 @@ We would like to store multiple *versions* of the same datasource
 3.  to allow &ldquo;starting from scratch&rdquo; without losing existing data (same as point 1?)
 
 
-<a id="org9c4a9c8"></a>
+<a id="org45dac83"></a>
 
 # Ideas
 
 
-<a id="orgc6b8612"></a>
+<a id="orgdee6f18"></a>
 
 ## Simple versioning: multiple copies of the data
 
@@ -43,12 +44,12 @@ If each version is a separate copy of the data, then we can implement versioning
 Let&rsquo;s look at how some operations could be implemented.
 
 
-<a id="org3b02c79"></a>
+<a id="orgdf12b2e"></a>
 
 ### combining versions
 
 
-<a id="orgabe9cf9"></a>
+<a id="org593df1d"></a>
 
 ## Efficient versioning with indirection
 
@@ -63,11 +64,23 @@ For example:
 -   Git uses &ldquo;deltas&rdquo; of files, but that doesn&rsquo;t work for binary files. Still, with small chunks, git might work, since each commit will only need to save chunks if they change, and otherwise, it will point to old chunks.
 
 
-<a id="orgc24d48e"></a>
+<a id="orgfd520cc"></a>
 
 ## Versioning as a layer on top of storage
 
 -   This would provide a &ldquo;versioned storage&rdquo; object for the datasource to use.
 -   Is `Datasource` essentially just versioned storage?
--   `Datasource` used to take care of storage on its own; when we added versions, a storage layer was added below `Datasource`&#x2026;
+    -   `Datasource` used to take care of storage on its own; when we added versions, a storage layer was added below `Datasource`&#x2026;
+    -   `Datasource` has metadata
+    -   `Datasource` could interpet options for writing and saving data
+        -   `if_exists = "new"` and `save_current = "yes"`: create new version, select new version, insert data
+        -   `if_exists = "combine"` and `save_current = "no"`: select current version, update/upsert data
+
+
+<a id="org0e1cf23"></a>
+
+## Versioning by keeping deltas
+
+-   for each update, track times where data changes
+-   not sure how this would work with zarr&#x2026;
 
