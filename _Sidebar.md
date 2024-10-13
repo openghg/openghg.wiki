@@ -11,6 +11,8 @@ OpenGHG
   - [Search](Search)
   - [Object store](Object-store)
     - [Options for adding data](Adding-data)
+    - [Versioning](versioning)
+    - [Storage](storage)
   - [Time periods and time series frequencies](Time-periods-frequencies)
   - [Measurement Uncertainties](Measurement-uncertainties)
 - [User guide](User-guide)
