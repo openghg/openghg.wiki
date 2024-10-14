@@ -1,23 +1,23 @@
 
 # Table of Contents
 
-1.  [What does the object store do?](#orgb4a74f0)
-2.  [Current components of the object store](#orgd07944c)
-    1.  [`Metastore`](#org0c591e3)
-    2.  [`Datasource`](#org5a456cb)
-    3.  [`_BaseStore`](#org1f69128)
-    4.  [`DataManager`](#org818c922)
-    5.  [`Store` and `LocalZarrStore`](#orgd7bfcba)
-3.  [Refining `Store` and `LocalZarrStore`](#org6189290)
-    1.  [Proposed `Store`](#orgce6498f)
-    2.  [Protocol for netCDF-like data](#org03fc328)
-    3.  [Proposed `VersionedStore` ABC](#orgaf2dc35)
-    4.  [Implementation of `VersionedStore`: `SimpleVersionedStore`](#org80babed)
-    5.  [How `Datasource` would use `VersionedStore`](#orgc3c79b1)
+1.  [What does the object store do?](#orge62a50d)
+2.  [Current components of the object store](#orgdd8911b)
+    1.  [`Metastore`](#org4d8ccf9)
+    2.  [`Datasource`](#orgbd33b15)
+    3.  [`_BaseStore`](#org2b51fac)
+    4.  [`DataManager`](#org18c4a4d)
+    5.  [`Store` and `LocalZarrStore`](#org032d959)
+3.  [Refining `Store` and `LocalZarrStore`](#org5c1614a)
+    1.  [Proposed `Store`](#orgd2ef911)
+    2.  [Protocol for netCDF-like data](#orgfa45fb3)
+    3.  [Proposed `VersionedStore` ABC](#orge78692d)
+    4.  [Implementation of `VersionedStore`: `SimpleVersionedStore`](#org025a858)
+    5.  [How `Datasource` would use `VersionedStore`](#org1818767)
 
 
 
-<a id="orgb4a74f0"></a>
+<a id="orge62a50d"></a>
 
 # What does the object store do?
 
@@ -33,17 +33,17 @@
 -   Combines new data with existing
 
 
-<a id="orgd07944c"></a>
+<a id="orgdd8911b"></a>
 
 # Current components of the object store
 
 
-<a id="org0c591e3"></a>
+<a id="org4d8ccf9"></a>
 
 ## `Metastore`
 
 
-<a id="org5a456cb"></a>
+<a id="orgbd33b15"></a>
 
 ## `Datasource`
 
@@ -53,7 +53,7 @@
 -   manages versions
 
 
-<a id="org1f69128"></a>
+<a id="org2b51fac"></a>
 
 ## `_BaseStore`
 
@@ -62,14 +62,14 @@
 -   tracks file hashes
 
 
-<a id="org818c922"></a>
+<a id="org18c4a4d"></a>
 
 ## `DataManager`
 
 -   used for editing metadata and data
 
 
-<a id="orgd7bfcba"></a>
+<a id="org032d959"></a>
 
 ## `Store` and `LocalZarrStore`
 
@@ -78,7 +78,7 @@
 -   has functions for adding and deleteing data
 
 
-<a id="org6189290"></a>
+<a id="org5c1614a"></a>
 
 # Refining `Store` and `LocalZarrStore`
 
@@ -86,7 +86,7 @@
 -   Separating the CRUD operations and the versioning operations into two simpler classes could make the structure clearer.
 
 
-<a id="orgce6498f"></a>
+<a id="orgd2ef911"></a>
 
 ## Proposed `Store`
 
@@ -114,7 +114,7 @@ This store does not have versions, so all operations are on one dataset.
     -   if possible, a more efficient version could be created
 
 
-<a id="org03fc328"></a>
+<a id="orgfa45fb3"></a>
 
 ## Protocol for netCDF-like data
 
@@ -126,14 +126,14 @@ A protocol that defines `rename` and reading/writing attributes would encode thi
 (Although maybe we want it to be part of the `Store` ABC.)
 
 
-<a id="orgaf2dc35"></a>
+<a id="orge78692d"></a>
 
 ## Proposed `VersionedStore` ABC
 
 This would be similar to the existing `Store` ABC
 
 
-<a id="org80babed"></a>
+<a id="org025a858"></a>
 
 ## Implementation of `VersionedStore`: `SimpleVersionedStore`
 
@@ -159,7 +159,7 @@ The operations of `VersionedStore` would be:
 -   check if version exists
 
 
-<a id="orgc3c79b1"></a>
+<a id="org1818767"></a>
 
 ## How `Datasource` would use `VersionedStore`
 
@@ -168,4 +168,8 @@ The operations of `VersionedStore` would be:
     -   should a new version be created?
     -   should a new version be empty, or should the current version be copied to the new version?
     -   what mode should be used to add/update data?
+-   `Datasource` would be responsible for deciding what times overlap
+    -   could use times exactly as the are
+    -   could round times or use nearest-neighbor
+    -   could use period or frequency information
 
