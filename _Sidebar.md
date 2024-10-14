@@ -10,6 +10,7 @@ OpenGHG
   - [Surface parse functions](Surface-parse-functions)
   - [Search](Search)
   - [Object store](Object-store)
+    - [Object store architecture](object-store-architecture)
     - [Options for adding data](Adding-data)
     - [Versioning](versioning)
     - [Storage](storage)
