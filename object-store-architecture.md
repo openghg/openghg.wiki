@@ -1,23 +1,43 @@
 
 # Table of Contents
 
-1.  [What does the object store do?](#orge62a50d)
-2.  [Current components of the object store](#orgdd8911b)
-    1.  [`Metastore`](#org4d8ccf9)
-    2.  [`Datasource`](#orgbd33b15)
-    3.  [`_BaseStore`](#org2b51fac)
-    4.  [`DataManager`](#org18c4a4d)
-    5.  [`Store` and `LocalZarrStore`](#org032d959)
-3.  [Refining `Store` and `LocalZarrStore`](#org5c1614a)
-    1.  [Proposed `Store`](#orgd2ef911)
-    2.  [Protocol for netCDF-like data](#orgfa45fb3)
-    3.  [Proposed `VersionedStore` ABC](#orge78692d)
-    4.  [Implementation of `VersionedStore`: `SimpleVersionedStore`](#org025a858)
-    5.  [How `Datasource` would use `VersionedStore`](#org1818767)
+1.  [What does the object store do?](#org458c945)
+2.  [Current components of the object store](#org74bd52c)
+    1.  [`Metastore`](#org6eb14d4)
+    2.  [`Datasource`](#org5c002b9)
+    3.  [`_BaseStore`](#org2708177)
+    4.  [`DataManager`](#org847e7fe)
+    5.  [`Store` and `LocalZarrStore`](#orgf36e6fd)
+3.  [Refining `Store` and `LocalZarrStore`](#org11211c4)
+    1.  [Proposed `Store`](#org3e39920)
+    2.  [Protocol for netCDF-like data](#org3e3f3a8)
+    3.  [Proposed `VersionedStore` ABC](#org6733cec)
+    4.  [Implementation of `VersionedStore`: `SimpleVersionedStore`](#orgbfc35c3)
+    5.  [How `Datasource` would use `VersionedStore`](#org88fd586)
+4.  [Proposed Object Store functionality](#org467d60c)
+    1.  [Terminology](#org6b17d49)
+    2.  [Core functionality: CRUD operations](#org3acf2d1)
+    3.  [Ensuring uniqueness of MDDPs](#orgc02dce2)
+    4.  [Non-core functionality](#orge4c9c7b)
+        1.  [Storing auxiliary data](#org5ad6e3f)
+        2.  [Configuration/organization of metastore, files, datasources](#orgd901632)
+        3.  [Managing data with a time dimension](#org3be285d)
+        4.  [Versioning](#org0d3918e)
+        5.  [Permissions](#org02e7345)
+    5.  [User interface](#org2d88c1d)
+    6.  [Things the object store does **not** do](#org42f2047)
+5.  [Proposed Object Store architecture](#org7082227)
+    1.  [Two key components: metastore and `Datasource`](#org3876490)
+        1.  [metastore](#org352addf)
+        2.  [`Datasource`](#org8f65dcf)
+    2.  [`ObjectStore` class](#org5026bfc)
+    3.  [`DataObject` and `DataObjectContainer`](#org63e8a4a)
+        1.  [`DataObject`](#orgcb649e4)
+        2.  [`DataObjectContainer`](#org4f9a81c)
 
 
 
-<a id="orge62a50d"></a>
+<a id="org458c945"></a>
 
 # What does the object store do?
 
@@ -33,17 +53,17 @@
 -   Combines new data with existing
 
 
-<a id="orgdd8911b"></a>
+<a id="org74bd52c"></a>
 
 # Current components of the object store
 
 
-<a id="org4d8ccf9"></a>
+<a id="org6eb14d4"></a>
 
 ## `Metastore`
 
 
-<a id="orgbd33b15"></a>
+<a id="org5c002b9"></a>
 
 ## `Datasource`
 
@@ -53,7 +73,7 @@
 -   manages versions
 
 
-<a id="org2b51fac"></a>
+<a id="org2708177"></a>
 
 ## `_BaseStore`
 
@@ -62,14 +82,14 @@
 -   tracks file hashes
 
 
-<a id="org18c4a4d"></a>
+<a id="org847e7fe"></a>
 
 ## `DataManager`
 
 -   used for editing metadata and data
 
 
-<a id="org032d959"></a>
+<a id="orgf36e6fd"></a>
 
 ## `Store` and `LocalZarrStore`
 
@@ -78,7 +98,7 @@
 -   has functions for adding and deleteing data
 
 
-<a id="org5c1614a"></a>
+<a id="org11211c4"></a>
 
 # Refining `Store` and `LocalZarrStore`
 
@@ -86,7 +106,7 @@
 -   Separating the CRUD operations and the versioning operations into two simpler classes could make the structure clearer.
 
 
-<a id="orgd2ef911"></a>
+<a id="org3e39920"></a>
 
 ## Proposed `Store`
 
@@ -114,7 +134,7 @@ This store does not have versions, so all operations are on one dataset.
     -   if possible, a more efficient version could be created
 
 
-<a id="orgfa45fb3"></a>
+<a id="org3e3f3a8"></a>
 
 ## Protocol for netCDF-like data
 
@@ -126,14 +146,14 @@ A protocol that defines `rename` and reading/writing attributes would encode thi
 (Although maybe we want it to be part of the `Store` ABC.)
 
 
-<a id="orge78692d"></a>
+<a id="org6733cec"></a>
 
 ## Proposed `VersionedStore` ABC
 
 This would be similar to the existing `Store` ABC
 
 
-<a id="org025a858"></a>
+<a id="orgbfc35c3"></a>
 
 ## Implementation of `VersionedStore`: `SimpleVersionedStore`
 
@@ -159,7 +179,7 @@ The operations of `VersionedStore` would be:
 -   check if version exists
 
 
-<a id="org1818767"></a>
+<a id="org88fd586"></a>
 
 ## How `Datasource` would use `VersionedStore`
 
@@ -172,4 +192,238 @@ The operations of `VersionedStore` would be:
     -   could use times exactly as the are
     -   could round times or use nearest-neighbor
     -   could use period or frequency information
+
+
+<a id="org467d60c"></a>
+
+# Proposed Object Store functionality
+
+The main purpose of the Object Store should be to store data and metadata, so that the data can be retrived by searching metadata.
+
+Once an `ObjectStore` object has been created, it should act as if the metadata and data are stored in memory.
+Specifically, code that uses an `ObjectStore` object shouldn&rsquo;t need to deal with file paths, UUIDs (except as a convenient way to select metadata/data),
+or opening the metastore or `Datasource` objects directly.
+
+This means that the implementation of `ObjectStore` is isolated from how it is used. In particular, we can test generic operations on the `ObjectStore` using an in-memory metastore and in-memory `Datasources`.
+
+The object store is essentially the &ldquo;storage layer&rdquo; of OpenGHG. A typical architecture for applications is split into three levels:
+
+1.  The &ldquo;presentation&rdquo; layer: user interface, displaying information, e.g. `search_`, `get_`, `standardise_` functions
+2.  The &ldquo;domain&rdquo; layer: domain specific logic, e.g. parsers, metadata handling, data schemas, standardising data, transforming data
+3.  The &ldquo;storage&rdquo; layer:
+
+
+<a id="org6b17d49"></a>
+
+## Terminology
+
+We will use &ldquo;MDDP&rdquo; to mean &ldquo;metadata/data pair&rdquo;.
+
+For a MDDP stored in the object store, this is essentially synonymous with &ldquo;datasource&rdquo;, but since we have a `Datasource` class that primarily stores data, we&rsquo;ll use MDDP for clarity.
+
+
+<a id="org3acf2d1"></a>
+
+## Core functionality: CRUD operations
+
+The core storage functionality of the object store should include:
+
+-   creating a new MDDP: given a MDDP (e.g. produced by standardisation), store that in the object store for later retrieval
+-   retrieve MDDPs: return stored MDDPs matching a search query
+-   updated stored MDDP: update metadata/data of a MDDP stored in the object store
+-   delete stored MDDP: delete metadata and data, any other artefacts
+
+Note: we may not use these names exactly.
+
+
+<a id="orgc02dce2"></a>
+
+## Ensuring uniqueness of MDDPs
+
+Currently we use `datasource_lookup` to decide if incoming data belongs with an existing MDDP, or should be stored as a new MDDP.
+
+This does not need to be intrinsic to the object store: it can sit in the &ldquo;domain&rdquo; layer.
+
+The implementation could:
+
+1.  use search on a selected set of keys to see if any matching MDDPs are stored.
+2.  If no matching MDDPs are found, tell the object store to `create` a new MDDP
+3.  If a single matching MDDP is found, tell the object store to `update` that MDDP
+4.  If multiple matching MDDPs are found, raise a `DatasourceLookupError`
+
+One catch is that we currently store a &ldquo;metakey config&rdquo; in the object store that is used by `datasource_lookup`.
+We address this in the next section.
+
+
+<a id="orge4c9c7b"></a>
+
+## Non-core functionality
+
+
+<a id="org5ad6e3f"></a>
+
+### Storing auxiliary data
+
+Our current object store has features beyond this core funtionality:
+
+-   storing the &ldquo;metakeys&rdquo; config
+-   storing hashes of files previously stored
+-   storing copies of raw data files
+
+Other things we might want to include:
+
+-   storing log files
+-   storing user permissions for the object store
+
+Where possible, this logic should be outside the object store.
+To facilitate this, we can have the object store provide &ldquo;auxiliary&rdquo; storage.
+
+For instance, `datasource_lookup` could do something like `metakeys = object_store.aux["metakey_config"]`
+Or perhaps
+
+    object_store = get_object_store(...)
+    
+    with object_store.aux["metakey_config"] as f:
+        metakeys = json.load(f)
+
+or
+
+    object_store = get_object_store(...)
+    
+    with open(object_store.aux["metakey_config"], "r") as f:
+        metakeys = json.load(f)
+
+
+<a id="orgd901632"></a>
+
+### Configuration/organization of metastore, files, datasources
+
+-   Is metadata for each data type stored in a separate database? Or are they all &ldquo;tables&rdquo; in a single database? (More generally, what type of database is used?)
+-   What type of `Datasource` is used for each data type? (e.g. do we want to resolve conflicts differently for flux and obs. data?)
+-   Where is metadata for `Datasources` store?
+-   Where is auxiliary data stored?
+-   How will the configuration of an object store be specified?
+
+
+<a id="org3be285d"></a>
+
+### Managing data with a time dimension
+
+Since we may want to store unstructured (&ldquo;generic&rdquo;) data, we can&rsquo;t assume that all data has a time coordinate.
+(Or even that all data is netCDF, zarr, or `xr.Dataset`.)
+
+So managing data with a time dimension shouldn&rsquo;t necessarily be part of the interface for the object store.
+
+On the other hand, in our current set-up, the most accurate information about what times we have data for is stored in `Datasource`.
+It would be convenient for `start_time` and `end_time` to be handled by the object store.
+
+
+<a id="org0d3918e"></a>
+
+### Versioning
+
+Similar to managing data with a time dimension, we can&rsquo;t necessarily assume that all of our data has versions.
+
+On the other hand, if our data does have versions, we want the implementation of versioning to be hid from the user.
+
+
+<a id="org02e7345"></a>
+
+### Permissions
+
+This is probably best implemented closed to the &ldquo;presentation&rdquo; layer. But, the object store could store a document mapping user IDs to permissions as an auxiliary file.
+
+
+<a id="org2d88c1d"></a>
+
+## User interface
+
+In this context, &ldquo;user&rdquo; mostly means &ldquo;domain layer code&rdquo;.
+
+-   create/update: should accept metadata as dict, data as `xr.Dataset`, or an object that satisfies the `HasMetadataAndData` protocol
+-   retrieve: could return `DataObject` objects, which act as a dictionary of metadata, with additional methods to get data
+
+How should we specify what MDDP should be updated or deleted?
+
+-   one option is to have functions that accept search terms as well as the metadata/data to update with
+-   another option is to have the `DataObjects` returned by retrieve have methods for updating and deleting themselves
+
+
+<a id="org42f2047"></a>
+
+## Things the object store does **not** do
+
+-   format metadata or data (formatting metadata keys, or storage details like chunking, compressions is okay)
+
+
+<a id="org7082227"></a>
+
+# Proposed Object Store architecture
+
+
+<a id="org3876490"></a>
+
+## Two key components: metastore and `Datasource`
+
+
+<a id="org352addf"></a>
+
+### metastore
+
+We already have an interface for this, the `Metastore` abstract base class.
+
+
+<a id="org8f65dcf"></a>
+
+### `Datasource`
+
+-   We have a class for this.
+-   We should make an ABC.
+-   We should probably have a more specific version that handles data with a time coordinate.
+
+
+<a id="org5026bfc"></a>
+
+## `ObjectStore` class
+
+-   has an instance of `Metastore`
+-   has a `Datasource` &ldquo;factory&rdquo;: a function or class that can create or load `Datasource` objects given a UUID.
+    -   other details of create/load are included in the factory function/class
+    -   the UUID will be provided by the object store
+-   has &ldquo;auxiliary&rdquo; data mapping: maybe this should be implemented as a separate class; it should map names to files, or possible names to data (so manner of storage and retrieval is hidden)
+-   CRUD methods:
+    -   create: store given MDDP as new entry in metastore, linked to new `Datasource`
+        -   although this is implementation specific, at this point, a UUID can be generated and stored in the metadata
+        -   the UUID could be in the current form, or could just be the index number generated by `TinyDB` for a new entry
+    -   retrieve: given a dictionary of search terms, return a list of stored MDDPs matching the search terms
+        -   we should decide on the format for search terms, and then make sure the `Metastore` can interpret them
+        -   the items in the list returned should represent both the metadata and data; we propose using a `DataObject`, defined below.
+        -   the list holding these items could have additional functionality; see `DataObjectContainer`, defined below.
+    -   update: there are (at least) two options here:
+        -   have a function that takes the new metadata/data to update with, as well as search terms (possibly a UUID), and then searches for stored MDDPs that match, and then updates them
+        -   making updating a method of `DataObject`; the previous option can be implemented as a convenience function.
+    -   delete: same options as update
+
+
+<a id="org63e8a4a"></a>
+
+## `DataObject` and `DataObjectContainer`
+
+
+<a id="orgcb649e4"></a>
+
+### `DataObject`
+
+-   holds single metadata record and corresponding datasource
+-   acts like a dictionary of metadata, but can include metadata from datasource
+-   created and returned from searches by `ObjectStore`
+-   can be updated, deleted
+
+
+<a id="org4f9a81c"></a>
+
+### `DataObjectContainer`
+
+-   container class for `DataObjects`
+-   `SearchResults` and `DataManager` can subclass `DataObjectContainer`
 
