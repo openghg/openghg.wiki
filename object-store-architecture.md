@@ -1,43 +1,44 @@
 
 # Table of Contents
 
-1.  [What does the object store do?](#org458c945)
-2.  [Current components of the object store](#org74bd52c)
-    1.  [`Metastore`](#org6eb14d4)
-    2.  [`Datasource`](#org5c002b9)
-    3.  [`_BaseStore`](#org2708177)
-    4.  [`DataManager`](#org847e7fe)
-    5.  [`Store` and `LocalZarrStore`](#orgf36e6fd)
-3.  [Refining `Store` and `LocalZarrStore`](#org11211c4)
-    1.  [Proposed `Store`](#org3e39920)
-    2.  [Protocol for netCDF-like data](#org3e3f3a8)
-    3.  [Proposed `VersionedStore` ABC](#org6733cec)
-    4.  [Implementation of `VersionedStore`: `SimpleVersionedStore`](#orgbfc35c3)
-    5.  [How `Datasource` would use `VersionedStore`](#org88fd586)
-4.  [Proposed Object Store functionality](#org467d60c)
-    1.  [Terminology](#org6b17d49)
-    2.  [Core functionality: CRUD operations](#org3acf2d1)
-    3.  [Ensuring uniqueness of MDDPs](#orgc02dce2)
-    4.  [Non-core functionality](#orge4c9c7b)
-        1.  [Storing auxiliary data](#org5ad6e3f)
-        2.  [Configuration/organization of metastore, files, datasources](#orgd901632)
-        3.  [Managing data with a time dimension](#org3be285d)
-        4.  [Versioning](#org0d3918e)
-        5.  [Permissions](#org02e7345)
-    5.  [User interface](#org2d88c1d)
-    6.  [Things the object store does **not** do](#org42f2047)
-5.  [Proposed Object Store architecture](#org7082227)
-    1.  [Two key components: metastore and `Datasource`](#org3876490)
-        1.  [metastore](#org352addf)
-        2.  [`Datasource`](#org8f65dcf)
-    2.  [`ObjectStore` class](#org5026bfc)
-    3.  [`DataObject` and `DataObjectContainer`](#org63e8a4a)
-        1.  [`DataObject`](#orgcb649e4)
-        2.  [`DataObjectContainer`](#org4f9a81c)
+1.  [What does the object store do?](#org0b20291)
+2.  [Current components of the object store](#orgced0e20)
+    1.  [`Metastore`](#org7424a1e)
+    2.  [`Datasource`](#org6321078)
+    3.  [`_BaseStore`](#org612e46e)
+    4.  [`DataManager`](#orgfcabd54)
+    5.  [`Store` and `LocalZarrStore`](#org4321e5f)
+3.  [Refining `Store` and `LocalZarrStore`](#org176c72e)
+    1.  [Proposed `Store`](#orgf77bb7c)
+    2.  [Protocol for netCDF-like data](#org76608b3)
+    3.  [Proposed `VersionedStore` ABC](#org083e09a)
+    4.  [Implementation of `VersionedStore`: `SimpleVersionedStore`](#org0886f03)
+    5.  [How `Datasource` would use `VersionedStore`](#org7d33a71)
+4.  [Proposed Object Store functionality](#orgc21a93a)
+    1.  [Terminology](#org2560ca2)
+    2.  [Core functionality: CRUD operations](#orgc368922)
+    3.  [Ensuring uniqueness of MDDPs](#orgb3e742d)
+    4.  [Non-core functionality](#orgab0dfdd)
+        1.  [Storing auxiliary data](#orgf1e299c)
+        2.  [Configuration/organization of metastore, files, datasources](#org3d89a88)
+        3.  [Managing data with a time dimension](#org6b99e45)
+        4.  [Versioning](#org89ca350)
+        5.  [Permissions](#orge90251a)
+    5.  [User interface](#orgea2a268)
+    6.  [Things the object store does **not** do](#orgfb0abea)
+5.  [Proposed Object Store architecture](#org5bbbbae)
+    1.  [Guide to class diagrams](#org508681c)
+    2.  [Two key components: metastore and `Datasource`](#orgcb87576)
+        1.  [metastore](#orga9e0a8b)
+        2.  [`Datasource`](#org76ff900)
+    3.  [`ObjectStore` class](#org549d503)
+    4.  [`DataObject` and `DataObjectContainer`](#org9a0f77c)
+        1.  [`DataObject`](#org3898f7d)
+        2.  [`DataObjectContainer`](#orgf67a3ce)
 
 
 
-<a id="org458c945"></a>
+<a id="org0b20291"></a>
 
 # What does the object store do?
 
@@ -53,17 +54,17 @@
 -   Combines new data with existing
 
 
-<a id="org74bd52c"></a>
+<a id="orgced0e20"></a>
 
 # Current components of the object store
 
 
-<a id="org6eb14d4"></a>
+<a id="org7424a1e"></a>
 
 ## `Metastore`
 
 
-<a id="org5c002b9"></a>
+<a id="org6321078"></a>
 
 ## `Datasource`
 
@@ -73,7 +74,7 @@
 -   manages versions
 
 
-<a id="org2708177"></a>
+<a id="org612e46e"></a>
 
 ## `_BaseStore`
 
@@ -82,14 +83,14 @@
 -   tracks file hashes
 
 
-<a id="org847e7fe"></a>
+<a id="orgfcabd54"></a>
 
 ## `DataManager`
 
 -   used for editing metadata and data
 
 
-<a id="orgf36e6fd"></a>
+<a id="org4321e5f"></a>
 
 ## `Store` and `LocalZarrStore`
 
@@ -98,7 +99,7 @@
 -   has functions for adding and deleteing data
 
 
-<a id="org11211c4"></a>
+<a id="org176c72e"></a>
 
 # Refining `Store` and `LocalZarrStore`
 
@@ -106,7 +107,7 @@
 -   Separating the CRUD operations and the versioning operations into two simpler classes could make the structure clearer.
 
 
-<a id="org3e39920"></a>
+<a id="orgf77bb7c"></a>
 
 ## Proposed `Store`
 
@@ -134,7 +135,7 @@ This store does not have versions, so all operations are on one dataset.
     -   if possible, a more efficient version could be created
 
 
-<a id="org3e3f3a8"></a>
+<a id="org76608b3"></a>
 
 ## Protocol for netCDF-like data
 
@@ -146,14 +147,14 @@ A protocol that defines `rename` and reading/writing attributes would encode thi
 (Although maybe we want it to be part of the `Store` ABC.)
 
 
-<a id="org6733cec"></a>
+<a id="org083e09a"></a>
 
 ## Proposed `VersionedStore` ABC
 
 This would be similar to the existing `Store` ABC
 
 
-<a id="orgbfc35c3"></a>
+<a id="org0886f03"></a>
 
 ## Implementation of `VersionedStore`: `SimpleVersionedStore`
 
@@ -179,7 +180,7 @@ The operations of `VersionedStore` would be:
 -   check if version exists
 
 
-<a id="org88fd586"></a>
+<a id="org7d33a71"></a>
 
 ## How `Datasource` would use `VersionedStore`
 
@@ -194,7 +195,7 @@ The operations of `VersionedStore` would be:
     -   could use period or frequency information
 
 
-<a id="org467d60c"></a>
+<a id="orgc21a93a"></a>
 
 # Proposed Object Store functionality
 
@@ -213,7 +214,7 @@ The object store is essentially the &ldquo;storage layer&rdquo; of OpenGHG. A ty
 3.  The &ldquo;storage&rdquo; layer:
 
 
-<a id="org6b17d49"></a>
+<a id="org2560ca2"></a>
 
 ## Terminology
 
@@ -222,7 +223,7 @@ We will use &ldquo;MDDP&rdquo; to mean &ldquo;metadata/data pair&rdquo;.
 For a MDDP stored in the object store, this is essentially synonymous with &ldquo;datasource&rdquo;, but since we have a `Datasource` class that primarily stores data, we&rsquo;ll use MDDP for clarity.
 
 
-<a id="org3acf2d1"></a>
+<a id="orgc368922"></a>
 
 ## Core functionality: CRUD operations
 
@@ -236,7 +237,7 @@ The core storage functionality of the object store should include:
 Note: we may not use these names exactly.
 
 
-<a id="orgc02dce2"></a>
+<a id="orgb3e742d"></a>
 
 ## Ensuring uniqueness of MDDPs
 
@@ -255,12 +256,12 @@ One catch is that we currently store a &ldquo;metakey config&rdquo; in the objec
 We address this in the next section.
 
 
-<a id="orge4c9c7b"></a>
+<a id="orgab0dfdd"></a>
 
 ## Non-core functionality
 
 
-<a id="org5ad6e3f"></a>
+<a id="orgf1e299c"></a>
 
 ### Storing auxiliary data
 
@@ -294,7 +295,7 @@ or
         metakeys = json.load(f)
 
 
-<a id="orgd901632"></a>
+<a id="org3d89a88"></a>
 
 ### Configuration/organization of metastore, files, datasources
 
@@ -305,7 +306,7 @@ or
 -   How will the configuration of an object store be specified?
 
 
-<a id="org3be285d"></a>
+<a id="org6b99e45"></a>
 
 ### Managing data with a time dimension
 
@@ -318,7 +319,7 @@ On the other hand, in our current set-up, the most accurate information about wh
 It would be convenient for `start_time` and `end_time` to be handled by the object store.
 
 
-<a id="org0d3918e"></a>
+<a id="org89ca350"></a>
 
 ### Versioning
 
@@ -327,14 +328,14 @@ Similar to managing data with a time dimension, we can&rsquo;t necessarily assum
 On the other hand, if our data does have versions, we want the implementation of versioning to be hid from the user.
 
 
-<a id="org02e7345"></a>
+<a id="orge90251a"></a>
 
 ### Permissions
 
 This is probably best implemented closed to the &ldquo;presentation&rdquo; layer. But, the object store could store a document mapping user IDs to permissions as an auxiliary file.
 
 
-<a id="org2d88c1d"></a>
+<a id="orgea2a268"></a>
 
 ## User interface
 
@@ -349,40 +350,311 @@ How should we specify what MDDP should be updated or deleted?
 -   another option is to have the `DataObjects` returned by retrieve have methods for updating and deleting themselves
 
 
-<a id="org42f2047"></a>
+<a id="orgfb0abea"></a>
 
 ## Things the object store does **not** do
 
 -   format metadata or data (formatting metadata keys, or storage details like chunking, compressions is okay)
 
 
-<a id="org7082227"></a>
+<a id="org5bbbbae"></a>
 
 # Proposed Object Store architecture
 
 
-<a id="org3876490"></a>
+<a id="org508681c"></a>
+
+## Guide to class diagrams
+
+-   A class diagram is composed of three boxes:
+    -   top: class name, possibly with annotations like &ldquo;Abstract&rdquo; or &ldquo;Interface&rdquo;
+    -   middle: attributes (instance variables)
+    -   bottom: methods
+-   Attributes and methods can have arguments, with optional types and return types. The types don&rsquo;t look exactly like Python types, but should be understandable.
+-   Attributes and methods can be annotated:
+    -   &ldquo;+&rdquo; at the start means it is public; this isn&rsquo;t relevant for Python, so we&rsquo;ll omit it
+    -   &ldquo;-&rdquo; at the start means it is private; in Python, we usually put an underscore at the start of the name, so we&rsquo;ll omit this too
+    -   abstract methods are in italics
+    -   static methods are underlined
+
+    classDiagram
+       class MyClass{
+       +my_public_attribute
+       all_attributes_are_public_in_python
+       -my_private_attribute
+       _this_is_private_in_python_by_convention
+       some_abstract_method()*
+       some_static_method()$
+       +a_public_method()
+       -_a_private_method()
+       }
+
+
+<a id="orgcb87576"></a>
 
 ## Two key components: metastore and `Datasource`
 
 
-<a id="org352addf"></a>
+<a id="orga9e0a8b"></a>
 
 ### metastore
 
 We already have an interface for this, the `Metastore` abstract base class.
 
+    ---
+      config:
+        class:
+          hideEmptyMembersBox: true
+    ---
+    classDiagram
+       namespace Types{
+          class SearchTerms
+          class Metadata
+          class QueryResults
+          class Key
+       }
+       class MetaStore{
+          <<Abstract>>
+          search(search_terms: SearchTerms) QueryResults*
+          insert(metadata: Metadata)*
+          delete(metadata: Metadata, delete_one: bool)*
+          update(where: SearchTerms, to_update: Metadata, to_delete: Iterable[Key])*
+          select(key: Key) list[Any]
+       }
+       class TinyDBMetaStore{
+          _db: tinydb.TinyDB
+          __init__(database: tinydb.TinyDB)
+       }
+       MetaStore<|..TinyDBMetaStore
 
-<a id="org8f65dcf"></a>
+Notes:
+
+-   `TinyDBMetaStore` does a lot of work processing `SearchTerm` inputs, and part of this work is done in the `_search_helpers.py` module. This should probably be reconsidered; ideally we would have a standard format for search terms (like our current dictionary with special meanings for list and dict) and then the translation for `TinyDB` (or whatever database we use) should be done on the data layer.
+-   We aren&rsquo;t showing a lot of private methods from `TinyDBMetaStore`
+-   Key point: the `__init__` method is not specified in `MetaStore`, which gives us flexibility in how concrete implementations of `MetaStore` are created. In `_classic_metastore.py`, we have a function `open_metastore` that creates a `TinyDBMetaStore` object.
+
+
+<a id="org76ff900"></a>
 
 ### `Datasource`
 
--   We have a class for this.
--   We should make an ABC.
--   We should probably have a more specific version that handles data with a time coordinate.
+We have a class for this, which is fairly complicated.
+
+Here is a proposed ABC:
+
+    classDiagram
+       class Datasource{
+          <<Abstract>>
+          add(data, kwargs)*
+          get(kwargs)*
+          delete()*
+       }
+       class Timed{
+       <<Protocol>>
+          has_data_between(start_date, end_date) bool*
+       }
+       class Versioned{
+       <<Protocol>>
+          versions: list[VersionType]*
+          current_version: VersionType*
+          parent_version: VersionType*
+          create_version(v: VersionType, checkout: bool, copy_current: bool)*
+          checkout_version(v: VersionType)*
+       }
+       class DatasourceFactory~Datasource~{
+          <<Abstract>>
+          create(uuid: UUID) Datasource*
+          load(uuid: UUID) Datasource*
+       }
+
+Here are some implementations.
+
+First, an in-memory datasource that stores lists of any type of data.
+
+    UUID = str
+    Data = Any
+    
+    
+    class InMemoryDatasource(Datasource):
+        datasources: dict[UUID, list[Data]] = {}  # class variable to hold data from all instances
+    
+        def __init__(self, uuid: UUID, data: list[Data] | None = None) -> None:
+            self.uuid = uuid
+            self.data = data or []  # set self.data to empty list if none is passed
+    
+        def _save(self) -> None:
+            InMemoryDatasource.datasources[self.uuid] = self.data
+    
+        @classmethod
+        def _load(cls, uuid: UUID) -> Self:
+            try:
+                data = InMemoryDatasource.datasources[self.uuid]
+            except KeyError:
+                raise LookupError(f"No datasource with UUID {uuid} found.")
+            else:
+                return cls(uuid, data)
+    
+        def add(self, data: Data) -> None:
+            self.data.append(data)
+            self._save()
+    
+        def get(self) -> list[Data]:
+            return [d for d in self.data]  # return a view of the data
+    
+        def delete(self) -> None:
+            self.data = []
+            del InMemoryDatasource.datasources[self.uuid]
+    
+    
+    class InMemoryDatasourceFactory(DatasourceFactory[InMemoryDatasource]):
+        def create(uuid: UUID) -> InMemoryDatasource:
+            if uuid in InMemoryDatasource.datasources:
+                raise ValueError(f"Datasource with UUID {uuid} already exists.")
+            ds = InMemoryDatasource(uuid=uuid)
+            ds._save()
+            return ds
+    
+        def load(uuid: UUID) -> InMemoryDatasource:
+            return InMemoryDatasource._load(uuid=uuid)
+
+Next, a `Timed` datasource that stores a `xr.Dataset` in-memory.
+
+    UUID = str
+    Data = xr.Dataset
+    
+    
+    class InMemoryTimedDatasource(Datasource, Timed):
+        datasources: dict[UUID, Data] = {}  # class variable to hold data from all instances
+    
+        def __init__(self, uuid: UUID, data: Data | None = None) -> None:
+            self.uuid = uuid
+            self.data = data or xr.Dataset()  # set self.data to empty list if none is passed
+    
+        def _save(self) -> None:
+            InMemoryTimedDatasource.datasources[self.uuid] = self.data
+    
+        @classmethod
+        def _load(cls, uuid: UUID) -> Self:
+            try:
+                data = InMemoryTimedDatasource.datasources[self.uuid]
+            except KeyError:
+                raise LookupError(f"No datasource with UUID {uuid} found.")
+            else:
+                return cls(uuid, data)
+    
+        def add(self, data: Data) -> None:
+            self.data = xr.concat([self.data, data], dim="time").sortby("time").drop_duplicates("time")
+            self._save()
+    
+        def get(self, start_date, end_date) -> xr.Dataset:
+            return self.data.sel(time=slice(start_date, end_date)).copy()
+    
+        def delete(self) -> None:
+            self.data = []
+            del InMemoryTimedDatasource.datasources[self.uuid]
+    
+        def has_data_between(start_date, end_date) -> bool:
+            return bool(self.get(start_date, end_date))
+    
+    
+    class InMemoryTimedDatasourceFactory(DatasourceFactory[InMemoryTimedDatasource]):
+        def create(uuid: UUID) -> InMemoryTimedDatasource:
+            if uuid in InMemoryTimedDatasource.datasources:
+                raise ValueError(f"Datasource with UUID {uuid} already exists.")
+            ds = InMemoryTimedDatasource(uuid=uuid)
+            ds._save()
+            return ds
+    
+        def load(uuid: UUID) -> InMemoryTimedDatasource:
+            return InMemoryTimedDatasource._load(uuid=uuid)
+
+To illustrate the use of the `DatasourceFactory`, let&rsquo;s make a datasource that stores `xr.Dataset` data on disk as netCDF files.
+
+    UUID = str
+    Data = xr.Dataset
+    
+    
+    class NetCDFDatasource(Datasource, Timed):
+        def __init__(self, uuid: UUID, bucket: Path, data: Data | None = None) -> None:
+            self.uuid = uuid
+            self.bucket = bucket
+            self.data = data or xr.Dataset()  # set self.data to empty list if none is passed
+    
+        @staticmethod
+        def _make_data_path(uuid: UUID, bucket: str | Path) -> Path:
+            if isinstance(bucket, str):
+                bucket = Path(bucket)
+            return bucket / f"{uuid}.nc"
+    
+        @property
+        def _data_path(self) -> Path:
+            return self._make_data_path(self.bucket, self.uuid)
+    
+        def _save(self) -> None:
+            self.data.to_netcdf(self._data_path)
+    
+        @classmethod
+        def _load(cls, uuid: UUID, bucket: str | Path) -> Self:
+            try:
+                data_path = self._make_data_path(uuid, bucket)
+                data = xr.open_dataset(data_path)
+            except FileNotFoundError:
+                raise LookupError(f"No datasource with UUID {uuid} found.")
+            else:
+                bucket = data_path.parent
+                return cls(uuid, bucket, data)
+    
+        def add(self, data: Data) -> None:
+            self.data = xr.concat([self.data, data], dim="time").sortby("time").drop_duplicates("time")
+            self._save()
+    
+        def get(self, start_date, end_date) -> xr.Dataset:
+            return self.data.sel(time=slice(start_date, end_date)).copy()
+    
+        def delete(self) -> None:
+            self.data.close()
+            self.data = xr.Dataset()
+            self._data_path.unlink()
+    
+        def has_data_between(start_date, end_date) -> bool:
+            return bool(self.get(start_date, end_date))
+    
+    
+    class NetCDFDatasourceFactory(DatasourceFactory[NetCDFDatasource]):
+        def __init__(self, bucket: str | Path) -> None:
+            if isinstance(bucket, str):
+                self.bucket = Path(bucket)
+            else:
+                self.bucket = bucket
+    
+        def create(uuid: UUID) -> NetCDFDatasource:
+            if NetCDFDatasource._make_data_path(uuid, self.bucket).exists():
+                raise ValueError(f"Datasource with UUID {uuid} already exists in bucket {self.bucket}.")
+            ds = NetCDFDatasource(uuid=uuid, bucket=self.bucket)
+            ds._save()
+            return ds
+    
+        def load(uuid: UUID) -> NetCDFDatasource:
+            return NetCDFDatasource._load(uuid=uuid, bucket=self.bucket)
+
+Using the factories, we can create and load datasources in a uniform way:
+
+    factory1 = InMemoryTimedDatasourceFactory()
+    factory2 = NetCDFDatasourceFactory(bucket=Path.home() / "my_data")
+    
+    ds1 = factory1.create(uuid="abc123")
+    ds2 = factory2.create(uuid="xyz789")
+
+Notes:
+
+-   The `_save` and `_load` methods are not part of the ABC because not all methods require them. In particular, `zarr` writes data immediately. A simpler example would be `InMemoryDatasource` where the objects have no `data` attribute, and instead use `InMemoryDatasource.datasources` directly.
+-   In all of these examples, the `Data` can be extended, either by concatenating datasets or appending to (or extending) a list.
+-   In general, `Datasource` should be generic in the type of `Data`. In some cases, &ldquo;adding&rdquo; data might just mean overwriting the existing data, but that is up to the definition of `Data`.
+-   Our main version of `Datasource` uses a `Store` class as its `Data`.
+-   Maybe `Datasource` should be reserved for a more specific use. Here it is essentialy an object that loads and stores data based on a UUID. This could be useful for storing all sorts of data, like config files, etc.
 
 
-<a id="org5026bfc"></a>
+<a id="org549d503"></a>
 
 ## `ObjectStore` class
 
@@ -405,12 +677,12 @@ We already have an interface for this, the `Metastore` abstract base class.
     -   delete: same options as update
 
 
-<a id="org63e8a4a"></a>
+<a id="org9a0f77c"></a>
 
 ## `DataObject` and `DataObjectContainer`
 
 
-<a id="orgcb649e4"></a>
+<a id="org3898f7d"></a>
 
 ### `DataObject`
 
@@ -420,7 +692,7 @@ We already have an interface for this, the `Metastore` abstract base class.
 -   can be updated, deleted
 
 
-<a id="org4f9a81c"></a>
+<a id="orgf67a3ce"></a>
 
 ### `DataObjectContainer`
 
