@@ -5,20 +5,20 @@ title: Object Store Architecture
 
 # What does the object store do?
 
--   Stores metadata and data
--   Metadata stored in *metastore*
--   Records in metastore have UUIDs that point to the data that belongs
-    to that record
--   Records in metastore correspond to \"data sources\": logical
-    collections of data (e.g. observations at specific site and inlet
-    height, for a specific gas, with a specific instrument)
--   Tracks what raw files have been standardised
-    -   stores hash of files added
-    -   idea is that hashes can be checked before data is processed
-    -   this is somewhat incompatible with versioning: we don\'t know
-        what files have been added to a specific version
--   Keeps versions of the data
--   Combines new data with existing
+- Stores metadata and data
+- Metadata stored in *metastore*
+- Records in metastore have UUIDs that point to the data that belongs to
+  that record
+- Records in metastore correspond to "data sources": logical collections
+  of data (e.g. observations at specific site and inlet height, for a
+  specific gas, with a specific instrument)
+- Tracks what raw files have been standardised
+  - stores hash of files added
+  - idea is that hashes can be checked before data is processed
+  - this is somewhat incompatible with versioning: we don't know what
+    files have been added to a specific version
+- Keeps versions of the data
+- Combines new data with existing
 
 # Current components of the object store
 
@@ -26,68 +26,66 @@ title: Object Store Architecture
 
 ## `Datasource`
 
--   has function for adding data to `LocalZarrStore`
--   has metadata that mostly mirrors the metastore record for that
-    datasource
--   produces UUIDs on creation
--   manages versions
+- has function for adding data to `LocalZarrStore`
+- has metadata that mostly mirrors the metastore record for that
+  datasource
+- produces UUIDs on creation
+- manages versions
 
 ## `_BaseStore`
 
--   coordinates adding metadata to `Metastore` and data to `Datasources`
--   also base class for data type specific classes that coordinate
-    parsing data and adding data to object store
--   tracks file hashes
+- coordinates adding metadata to `Metastore` and data to `Datasources`
+- also base class for data type specific classes that coordinate parsing
+  data and adding data to object store
+- tracks file hashes
 
 ## `DataManager`
 
--   used for editing metadata and data
+- used for editing metadata and data
 
 ## `Store` and `LocalZarrStore`
 
--   manages zarr stores containing data
--   also manages versions
--   has functions for adding and deleteing data
+- manages zarr stores containing data
+- also manages versions
+- has functions for adding and deleteing data
 
 # Refining `Store` and `LocalZarrStore`
 
--   The `Store` ABC has CRUD operation for storing data, as well as
-    methods for handling versions
--   Separating the CRUD operations and the versioning operations into
-    two simpler classes could make the structure clearer.
+- The `Store` ABC has CRUD operation for storing data, as well as
+  methods for handling versions
+- Separating the CRUD operations and the versioning operations into two
+  simpler classes could make the structure clearer.
 
 ## Proposed `Store`
 
 This store does not have versions, so all operations are on one dataset.
 
--   constructor: load a `Store` object, or create one if it doesn\'t
-    exist
-    -   in memory: just create a store
-    -   Zarr store on file: pass a path to `__init__`
--   adding/updating data:
-    -   `insert`: add non-conflicting data. On conflict, this could
-        raise an error, or only add non-conflicting times from new data.
-    -   `update`: over-write existing values with values in new data. If
-        new data has values at coordinates that aren\'t in the existing
-        data, this could raise an error, or ignore the values outside
-        the existing coordinates.
-    -   `delete_existing`: delete existing data before writing
-    -   `upsert`: combination of `insert` and `update`
--   deleting data: delete the data
--   retrieving data:
-    -   `get/open`: return full dataset as `xr.Dataset`
-    -   `get_times` (or `time` property): just return the times stored
-        in the dataset, as a `pd.DatetimeIndex`
-    -   default for `get_times` would be to open the dataset and
-        retrieve the times; ideally, a faster method would be
-        implemented
--   `copy`: copy `Store` to a new `Store` object
-    -   this is important for versioning
-    -   default version could be:
-        1.  load data into memory
-        2.  create a new store
-        3.  insert data into new store
-    -   if possible, a more efficient version could be created
+- constructor: load a `Store` object, or create one if it doesn't exist
+  - in memory: just create a store
+  - Zarr store on file: pass a path to `__init__`
+- adding/updating data:
+  - `insert`: add non-conflicting data. On conflict, this could raise an
+    error, or only add non-conflicting times from new data.
+  - `update`: over-write existing values with values in new data. If new
+    data has values at coordinates that aren't in the existing data,
+    this could raise an error, or ignore the values outside the existing
+    coordinates.
+  - `delete_existing`: delete existing data before writing
+  - `upsert`: combination of `insert` and `update`
+- deleting data: delete the data
+- retrieving data:
+  - `get/open`: return full dataset as `xr.Dataset`
+  - `get_times` (or `time` property): just return the times stored in
+    the dataset, as a `pd.DatetimeIndex`
+  - default for `get_times` would be to open the dataset and retrieve
+    the times; ideally, a faster method would be implemented
+- `copy`: copy `Store` to a new `Store` object
+  - this is important for versioning
+  - default version could be:
+    1.  load data into memory
+    2.  create a new store
+    3.  insert data into new store
+  - if possible, a more efficient version could be created
 
 ## Protocol for netCDF-like data
 
@@ -116,43 +114,41 @@ Versions are linearly ordered: `v1`, `v2`, etc.
 
 The operations of `VersionedStore` would be:
 
--   create version: create a new `Store` object (after the latest
-    version number)
-    -   the versioned store should have a \"root\" path
-    -   versions are stored relative to this \"root\" path
-    -   this messes up the separation between `VersionedStore` and
-        `Store` slightly...
-        -   maybe `Store` needs a classmethod to construct a new
-            instance given a \"version root\" and \"version key\" (by
-            default, it just calls `Store()`, could be overridden in
-            specific cases)
-        -   alternatively a `Store` \"factory function\" could be
-            provided to create `Store` objects (this might be somewhat
-            complicated)
--   delete version: delete a specified version
--   delete (all): delete all versions and clean-up artefacts (if any)
--   retrieve version: retrieve the `Store` object at the given version
--   copy version A to version B: uses the `Store` copy method to copy
-    one version to another
-    -   this will probably just be used to copy the current version to a
-        new version
--   list versions
--   check if version exists
+- create version: create a new `Store` object (after the latest version
+  number)
+  - the versioned store should have a "root" path
+  - versions are stored relative to this "root" path
+  - this messes up the separation between `VersionedStore` and `Store`
+    slightly…
+    - maybe `Store` needs a classmethod to construct a new instance
+      given a "version root" and "version key" (by default, it just
+      calls `Store()`, could be overridden in specific cases)
+    - alternatively a `Store` "factory function" could be provided to
+      create `Store` objects (this might be somewhat complicated)
+- delete version: delete a specified version
+- delete (all): delete all versions and clean-up artefacts (if any)
+- retrieve version: retrieve the `Store` object at the given version
+- copy version A to version B: uses the `Store` copy method to copy one
+  version to another
+  - this will probably just be used to copy the current version to a new
+    version
+- list versions
+- check if version exists
 
 ## How `Datasource` would use `VersionedStore`
 
--   `Datasource` would create a `VersionedStore`, with root that
-    combines a bucket and UUID.
--   `Datasource` would interpret the flags passed to `assign_data` and
-    decide:
-    -   should a new version be created?
-    -   should a new version be empty, or should the current version be
-        copied to the new version?
-    -   what mode should be used to add/update data?
--   `Datasource` would be responsible for deciding what times overlap
-    -   could use times exactly as the are
-    -   could round times or use nearest-neighbor
-    -   could use period or frequency information
+- `Datasource` would create a `VersionedStore`, with root that combines
+  a bucket and UUID.
+- `Datasource` would interpret the flags passed to `assign_data` and
+  decide:
+  - should a new version be created?
+  - should a new version be empty, or should the current version be
+    copied to the new version?
+  - what mode should be used to add/update data?
+- `Datasource` would be responsible for deciding what times overlap
+  - could use times exactly as the are
+  - could round times or use nearest-neighbor
+  - could use period or frequency information
 
 # Proposed Object Store functionality
 
@@ -161,7 +157,7 @@ metadata, so that the data can be retrived by searching metadata.
 
 Once an `ObjectStore` object has been created, it should act as if the
 metadata and data are stored in memory. Specifically, code that uses an
-`ObjectStore` object shouldn\'t need to deal with file paths, UUIDs
+`ObjectStore` object shouldn't need to deal with file paths, UUIDs
 (except as a convenient way to select metadata/data), or opening the
 metastore or `Datasource` objects directly.
 
@@ -169,33 +165,33 @@ This means that the implementation of `ObjectStore` is isolated from how
 it is used. In particular, we can test generic operations on the
 `ObjectStore` using an in-memory metastore and in-memory `Datasources`.
 
-The object store is essentially the \"storage layer\" of OpenGHG. A
+The object store is essentially the "storage layer" of OpenGHG. A
 typical architecture for applications is split into three levels:
 
-1.  The \"presentation\" layer: user interface, displaying information,
+1.  The "presentation" layer: user interface, displaying information,
     e.g. `search_`, `get_`, `standardise_` functions
-2.  The \"domain\" layer: domain specific logic, e.g. parsers, metadata
+2.  The "domain" layer: domain specific logic, e.g. parsers, metadata
     handling, data schemas, standardising data, transforming data
-3.  The \"storage\" layer:
+3.  The "storage" layer:
 
 ## Terminology
 
-We will use \"MDDP\" to mean \"metadata/data pair\".
+We will use "MDDP" to mean "metadata/data pair".
 
 For a MDDP stored in the object store, this is essentially synonymous
-with \"datasource\", but since we have a `Datasource` class that
-primarily stores data, we\'ll use MDDP for clarity.
+with "datasource", but since we have a `Datasource` class that primarily
+stores data, we'll use MDDP for clarity.
 
 ## Core functionality: CRUD operations
 
 The core storage functionality of the object store should include:
 
--   creating a new MDDP: given a MDDP (e.g. produced by
-    standardisation), store that in the object store for later retrieval
--   retrieve MDDPs: return stored MDDPs matching a search query
--   updated stored MDDP: update metadata/data of a MDDP stored in the
-    object store
--   delete stored MDDP: delete metadata and data, any other artefacts
+- creating a new MDDP: given a MDDP (e.g. produced by standardisation),
+  store that in the object store for later retrieval
+- retrieve MDDPs: return stored MDDPs matching a search query
+- updated stored MDDP: update metadata/data of a MDDP stored in the
+  object store
+- delete stored MDDP: delete metadata and data, any other artefacts
 
 Note: we may not use these names exactly.
 
@@ -205,7 +201,7 @@ Currently we use `datasource_lookup` to decide if incoming data belongs
 with an existing MDDP, or should be stored as a new MDDP.
 
 This does not need to be intrinsic to the object store: it can sit in
-the \"domain\" layer.
+the "domain" layer.
 
 The implementation could:
 
@@ -218,7 +214,7 @@ The implementation could:
 4.  If multiple matching MDDPs are found, raise a
     `DatasourceLookupError`
 
-One catch is that we currently store a \"metakey config\" in the object
+One catch is that we currently store a "metakey config" in the object
 store that is used by `datasource_lookup`. We address this in the next
 section.
 
@@ -228,17 +224,17 @@ section.
 
 Our current object store has features beyond this core funtionality:
 
--   storing the \"metakeys\" config
--   storing hashes of files previously stored
--   storing copies of raw data files
+- storing the "metakeys" config
+- storing hashes of files previously stored
+- storing copies of raw data files
 
 Other things we might want to include:
 
--   storing log files
--   storing user permissions for the object store
+- storing log files
+- storing user permissions for the object store
 
 Where possible, this logic should be outside the object store. To
-facilitate this, we can have the object store provide \"auxiliary\"
+facilitate this, we can have the object store provide "auxiliary"
 storage.
 
 For instance, `datasource_lookup` could do something like
@@ -262,22 +258,22 @@ with open(object_store.aux["metakey_config"], "r") as f:
 
 ### Configuration/organization of metastore, files, datasources
 
--   Is metadata for each data type stored in a separate database? Or are
-    they all \"tables\" in a single database? (More generally, what type
-    of database is used?)
--   What type of `Datasource` is used for each data type? (e.g. do we
-    want to resolve conflicts differently for flux and obs. data?)
--   Where is metadata for `Datasources` store?
--   Where is auxiliary data stored?
--   How will the configuration of an object store be specified?
+- Is metadata for each data type stored in a separate database? Or are
+  they all "tables" in a single database? (More generally, what type of
+  database is used?)
+- What type of `Datasource` is used for each data type? (e.g. do we want
+  to resolve conflicts differently for flux and obs. data?)
+- Where is metadata for `Datasources` store?
+- Where is auxiliary data stored?
+- How will the configuration of an object store be specified?
 
 ### Managing data with a time dimension
 
-Since we may want to store unstructured (\"generic\") data, we can\'t
+Since we may want to store unstructured ("generic") data, we can't
 assume that all data has a time coordinate. (Or even that all data is
 netCDF, zarr, or `xr.Dataset`.)
 
-So managing data with a time dimension shouldn\'t necessarily be part of
+So managing data with a time dimension shouldn't necessarily be part of
 the interface for the object store.
 
 On the other hand, in our current set-up, the most accurate information
@@ -287,7 +283,7 @@ store.
 
 ### Versioning
 
-Similar to managing data with a time dimension, we can\'t necessarily
+Similar to managing data with a time dimension, we can't necessarily
 assume that all of our data has versions.
 
 On the other hand, if our data does have versions, we want the
@@ -295,53 +291,52 @@ implementation of versioning to be hid from the user.
 
 ### Permissions
 
-This is probably best implemented closed to the \"presentation\" layer.
+This is probably best implemented closed to the "presentation" layer.
 But, the object store could store a document mapping user IDs to
 permissions as an auxiliary file.
 
 ## User interface
 
-In this context, \"user\" mostly means \"domain layer code\".
+In this context, "user" mostly means "domain layer code".
 
--   create/update: should accept metadata as dict, data as `xr.Dataset`,
-    or an object that satisfies the `HasMetadataAndData` protocol
--   retrieve: could return `DataObject` objects, which act as a
-    dictionary of metadata, with additional methods to get data
+- create/update: should accept metadata as dict, data as `xr.Dataset`,
+  or an object that satisfies the `HasMetadataAndData` protocol
+- retrieve: could return `DataObject` objects, which act as a dictionary
+  of metadata, with additional methods to get data
 
 How should we specify what MDDP should be updated or deleted?
 
--   one option is to have functions that accept search terms as well as
-    the metadata/data to update with
--   another option is to have the `DataObjects` returned by retrieve
-    have methods for updating and deleting themselves
+- one option is to have functions that accept search terms as well as
+  the metadata/data to update with
+- another option is to have the `DataObjects` returned by retrieve have
+  methods for updating and deleting themselves
 
 ## Things the object store does **not** do
 
--   format metadata or data (formatting metadata keys, or storage
-    details like chunking, compressions is okay)
+- format metadata or data (formatting metadata keys, or storage details
+  like chunking, compressions is okay)
 
 # Proposed Object Store architecture
 
 ## Guide to class diagrams
 
--   A class diagram is composed of three boxes:
-    -   top: class name, possibly with annotations like \"Abstract\" or
-        \"Interface\"
-    -   middle: attributes (instance variables)
-    -   bottom: methods
--   Attributes and methods can have arguments, with optional types and
-    return types. The types don\'t look exactly like Python types, but
-    should be understandable.
--   Attributes and methods can be annotated:
-    -   \"+\" at the start means it is public; this isn\'t relevant for
-        Python, so we\'ll omit it
-    -   \"-\" at the start means it is private; in Python, we usually
-        put an underscore at the start of the name, so we\'ll omit this
-        too
-    -   abstract methods are in italics
-    -   static methods are underlined
+- A class diagram is composed of three boxes:
+  - top: class name, possibly with annotations like "Abstract" or
+    "Interface"
+  - middle: attributes (instance variables)
+  - bottom: methods
+- Attributes and methods can have arguments, with optional types and
+  return types. The types don't look exactly like Python types, but
+  should be understandable.
+- Attributes and methods can be annotated:
+  - "+" at the start means it is public; this isn't relevant for Python,
+    so we'll omit it
+  - "-" at the start means it is private; in Python, we usually put an
+    underscore at the start of the name, so we'll omit this too
+  - abstract methods are in italics
+  - static methods are underlined
 
-``` {.mermaid file="class_diagram_guide.png" exports="code"}
+``` mermaid
 classDiagram
    class MyClass{
    +my_public_attribute
@@ -362,7 +357,7 @@ classDiagram
 We already have an interface for this, the `Metastore` abstract base
 class.
 
-``` {.mermaid file="metastore_class.png" exports="code"}
+``` mermaid
 ---
   config:
     class:
@@ -392,18 +387,17 @@ classDiagram
 
 Notes:
 
--   `TinyDBMetaStore` does a lot of work processing `SearchTerm` inputs,
-    and part of this work is done in the `_search_helpers.py` module.
-    This should probably be reconsidered; ideally we would have a
-    standard format for search terms (like our current dictionary with
-    special meanings for list and dict) and then the translation for
-    `TinyDB` (or whatever database we use) should be done on the data
-    layer.
--   We aren\'t showing a lot of private methods from `TinyDBMetaStore`
--   Key point: the `__init__` method is not specified in `MetaStore`,
-    which gives us flexibility in how concrete implementations of
-    `MetaStore` are created. In `_classic_metastore.py`, we have a
-    function `open_metastore` that creates a `TinyDBMetaStore` object.
+- `TinyDBMetaStore` does a lot of work processing `SearchTerm` inputs,
+  and part of this work is done in the `_search_helpers.py` module. This
+  should probably be reconsidered; ideally we would have a standard
+  format for search terms (like our current dictionary with special
+  meanings for list and dict) and then the translation for `TinyDB` (or
+  whatever database we use) should be done on the data layer.
+- We aren't showing a lot of private methods from `TinyDBMetaStore`
+- Key point: the `__init__` method is not specified in `MetaStore`,
+  which gives us flexibility in how concrete implementations of
+  `MetaStore` are created. In `_classic_metastore.py`, we have a
+  function `open_metastore` that creates a `TinyDBMetaStore` object.
 
 ### `Datasource`
 
@@ -411,7 +405,7 @@ We have a class for this, which is fairly complicated.
 
 Here is a proposed ABC:
 
-``` {.mermaid file="datasource_class.png" exports="code"}
+``` mermaid
 classDiagram
    class Datasource{
       <<Abstract>>
@@ -543,7 +537,7 @@ class InMemoryTimedDatasourceFactory(DatasourceFactory[InMemoryTimedDatasource])
         return InMemoryTimedDatasource._load(uuid=uuid)
 ```
 
-To illustrate the use of the `DatasourceFactory`, let\'s make a
+To illustrate the use of the `DatasourceFactory`, let's make a
 datasource that stores `xr.Dataset` data on disk as netCDF files.
 
 ``` python
@@ -628,68 +622,67 @@ ds2 = factory2.create(uuid="xyz789")
 
 Notes:
 
--   The `_save` and `_load` methods are not part of the ABC because not
-    all methods require them. In particular, `zarr` writes data
-    immediately. A simpler example would be `InMemoryDatasource` where
-    the objects have no `data` attribute, and instead use
-    `InMemoryDatasource.datasources` directly.
--   In all of these examples, the `Data` can be extended, either by
-    concatenating datasets or appending to (or extending) a list.
--   In general, `Datasource` should be generic in the type of `Data`. In
-    some cases, \"adding\" data might just mean overwriting the existing
-    data, but that is up to the definition of `Data`.
--   Our main version of `Datasource` uses a `Store` class as its `Data`.
--   Maybe `Datasource` should be reserved for a more specific use. Here
-    it is essentialy an object that loads and stores data based on a
-    UUID. This could be useful for storing all sorts of data, like
-    config files, etc.
+- The `_save` and `_load` methods are not part of the ABC because not
+  all methods require them. In particular, `zarr` writes data
+  immediately. A simpler example would be `InMemoryDatasource` where the
+  objects have no `data` attribute, and instead use
+  `InMemoryDatasource.datasources` directly.
+- In all of these examples, the `Data` can be extended, either by
+  concatenating datasets or appending to (or extending) a list.
+- In general, `Datasource` should be generic in the type of `Data`. In
+  some cases, "adding" data might just mean overwriting the existing
+  data, but that is up to the definition of `Data`.
+- Our main version of `Datasource` uses a `Store` class as its `Data`.
+- Maybe `Datasource` should be reserved for a more specific use. Here it
+  is essentialy an object that loads and stores data based on a UUID.
+  This could be useful for storing all sorts of data, like config files,
+  etc.
 
 ## `ObjectStore` class
 
--   has an instance of `Metastore`
--   has a `Datasource` \"factory\": a function or class that can create
-    or load `Datasource` objects given a UUID.
-    -   other details of create/load are included in the factory
-        function/class
-    -   the UUID will be provided by the object store
--   has \"auxiliary\" data mapping: maybe this should be implemented as
-    a separate class; it should map names to files, or possible names to
-    data (so manner of storage and retrieval is hidden)
--   CRUD methods:
-    -   create: store given MDDP as new entry in metastore, linked to
-        new `Datasource`
-        -   although this is implementation specific, at this point, a
-            UUID can be generated and stored in the metadata
-        -   the UUID could be in the current form, or could just be the
-            index number generated by `TinyDB` for a new entry
-    -   retrieve: given a dictionary of search terms, return a list of
-        stored MDDPs matching the search terms
-        -   we should decide on the format for search terms, and then
-            make sure the `Metastore` can interpret them
-        -   the items in the list returned should represent both the
-            metadata and data; we propose using a `DataObject`, defined
-            below.
-        -   the list holding these items could have additional
-            functionality; see `DataObjectContainer`, defined below.
-    -   update: there are (at least) two options here:
-        -   have a function that takes the new metadata/data to update
-            with, as well as search terms (possibly a UUID), and then
-            searches for stored MDDPs that match, and then updates them
-        -   making updating a method of `DataObject`; the previous
-            option can be implemented as a convenience function.
-    -   delete: same options as update
+- has an instance of `Metastore`
+- has a `Datasource` "factory": a function or class that can create or
+  load `Datasource` objects given a UUID.
+  - other details of create/load are included in the factory
+    function/class
+  - the UUID will be provided by the object store
+- has "auxiliary" data mapping: maybe this should be implemented as a
+  separate class; it should map names to files, or possible names to
+  data (so manner of storage and retrieval is hidden)
+- CRUD methods:
+  - create: store given MDDP as new entry in metastore, linked to new
+    `Datasource`
+    - although this is implementation specific, at this point, a UUID
+      can be generated and stored in the metadata
+    - the UUID could be in the current form, or could just be the index
+      number generated by `TinyDB` for a new entry
+  - retrieve: given a dictionary of search terms, return a list of
+    stored MDDPs matching the search terms
+    - we should decide on the format for search terms, and then make
+      sure the `Metastore` can interpret them
+    - the items in the list returned should represent both the metadata
+      and data; we propose using a `DataObject`, defined below.
+    - the list holding these items could have additional functionality;
+      see `DataObjectContainer`, defined below.
+  - update: there are (at least) two options here:
+    - have a function that takes the new metadata/data to update with,
+      as well as search terms (possibly a UUID), and then searches for
+      stored MDDPs that match, and then updates them
+    - making updating a method of `DataObject`; the previous option can
+      be implemented as a convenience function.
+  - delete: same options as update
 
 ## `DataObject` and `DataObjectContainer`
 
 ### `DataObject`
 
--   holds single metadata record and corresponding datasource
--   acts like a dictionary of metadata, but can include metadata from
-    datasource
--   created and returned from searches by `ObjectStore`
--   can be updated, deleted
+- holds single metadata record and corresponding datasource
+- acts like a dictionary of metadata, but can include metadata from
+  datasource
+- created and returned from searches by `ObjectStore`
+- can be updated, deleted
 
 ### `DataObjectContainer`
 
--   container class for `DataObjects`
--   `SearchResults` and `DataManager` can subclass `DataObjectContainer`
+- container class for `DataObjects`
+- `SearchResults` and `DataManager` can subclass `DataObjectContainer`
