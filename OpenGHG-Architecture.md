@@ -1,1 +1,87 @@
-Documents for planning and describing OpenGHG's architecture.
+OpenGHG is a framework to standardise, store, analyse and visualise gas species and ancillary data. This has been built around collecting together details needed to be able to run a top-down inversion model to produce emissions estimates.
+
+# Storing data
+
+## Object store
+
+The object store is currently the main mechanism for storing data. On a local system this is typically a folder where the formatted data is saved, alongside additional details.
+
+## Data types
+
+Storing data is currently built around the concept of data types, where each data type represents an expected data format. Each data type is expected to be associated within a minimum set of key words which can be used to describe this.
+
+This includes:
+
+ - "surface" - Species concentration data. This includes all data measured from a fixed location such as an in-situ site (including tall tower) or using flasks. Typically per site, height and species.
+ - "column" - Species concentration data across a vertical column. This includes data from satellites and ground-based. This has a more complex categorisation depending on whether this is stationary or mobile. Typically per species, platform but also different details for satellite (e.g. selection) and site (e.g. site name).
+ - "flux" - Flux or emissions map for a given species within a given area. This is quantified for a given time period and across a 2D (lat, lon) or 3D (lat, lon, height) map. Typically per species, domain (area) and flux sector.
+ - "footprints" - Source receptor sensitivity maps. This is used quantify the sensitivity at a given location (where a measurement site is located) from the surrounding area. This is quantified for a given time period and across a 2D (lat, lon) or 3D (lat, lon, height) map. Typically per site, height, domain (area), model and sometimes species.
+ - "boundary_conditions" - Concentration values for the vertical curtains at the edges of a domain. This is often derived from global model output or estimated based on global concentrations. Typically per species, domain and model.
+ - "eulerian_model" - Flux or emissions global map for a given species.
+
+Additional data types (not implemented):
+ - "mobile" - Species concentration data for non-stationary instrumentation. This would include data from aircraft, cars, ships, drones and would only differ from "surface" in that the location changes.
+
+### Metadata
+
+Metadata is the labeling and informational system by which the data in the object store is categorised. 
+
+For more details on the different forms this takes see the [Metadata section](https://github.com/openghg/openghg/wiki/Metadata).
+
+### Standardise
+
+One way to add data to the object store is to use the standardise framework using the appropriate data type specific standardise function.
+
+For each data type, to support data from different sources, tools are provided to convert the data from that native format into the internally stored openghg format. This is called the source_format and these are used to access the appropriate parse function.
+
+In principle, each parse function within a data type can accept different inputs, though there may be some inputs which every parse function must accept like a filepath to the data.
+
+At the moment each parse function must provide the following output:
+ - xarray Dataset containing formatted data and attributes
+ - (at least) partial metadata to be stored in reference to the data in the metastore
+
+*Add more details in a standardise wiki section*
+
+*Add link to front-facing documentation sections as appropriate*
+
+### Transform
+
+For some data sources, it will be possible to produce multiple different outputs which could be useful to store within the object store. This could include creating flux maps for different regions from a global flux map such as EDGAR.
+
+This works in a similar way to standardise where an appropriate parse function is used based on the data and key word inputs. At the moment, this doesn't link to an explicit source_format but other keywords are used to find the appropriate function.
+
+*Add more details in a transformation wiki section including standardise vs transform*
+
+*Add link to front-facing documentation sections as appropriate*
+
+### Populate
+
+Populate from the GlobalView ObsPack.
+
+*Add link to front-facing documentation sections as appropriate*
+
+### Remote retrieval
+
+Data can be retrieved from remote sources including ICOS and CEDA. This is currently largely treated as a separate workflow with some links into the later steps of standardising and storing the data.
+
+*Add link to front-facing documentation sections as appropriate*
+
+# Retrieving data
+
+The object store can be searched using keywords and data retrieved.
+
+Using the search and retrieve method provides the data in the same format as this has been stored.
+
+Using the get functions applies some updates to the data to allow this to run better within an inversion. These methods are also more strict about the data retrieved raising an error is there is ambiguity.
+
+# Analysing data
+
+One of the purposes of OpenGHG is to bring together the different data inputs typically used for inversions. This includes finding the appropriate associated data to be create the appropriate matrices for this.
+
+The ModelScenario object has been built to allow linking and alignment of the appropriate data.
+
+*Add more details in a ModelScenario wiki section*
+
+# Updating data
+
+There is some ability to update details surrounding the data within the object store but this is typically the metadata and not the data itself.
