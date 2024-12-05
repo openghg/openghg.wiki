@@ -2,6 +2,8 @@ OpenGHG is a framework to standardise, store, analyse and visualise gas species 
 
 # Storing data
 
+Submodules: `store`, `standardise`, `transform`, `objectstore`, `retrieve`
+
 ## Object store
 
 The object store is currently the main mechanism for storing data. On a local system this is typically a folder where the formatted data is saved, alongside additional details.
@@ -79,6 +81,8 @@ Current documentation details: [Explore NOAA ObsPack](https://github.com/openghg
 
 # Retrieving data
 
+Submodules: `retrieve`, `dataobjects`, `plotting`
+
 The object store can be searched using keywords and data retrieved.
 
 Using the search and retrieve method provides the data in the same format as this has been stored.
@@ -88,6 +92,8 @@ Using the get functions applies some updates to the data to allow this to run be
 Current documentation details: [Searching and plotting](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Exploring_data/Searching_and_plotting.rst)
 
 # Analysing data
+
+Submodules: `analyse`
 
 One of the purposes of OpenGHG is to bring together the different data inputs typically used for inversions. This includes finding the appropriate associated data to be create the appropriate matrices for this.
 
@@ -100,6 +106,8 @@ Current documentation details:
  - [Working with CO2](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Analysing_data/Working_with_co2.rst)
 
 # Updating data
+
+Submodules: `dataobjects`
 
 There is some ability to update details surrounding the data within the object store but this is typically the metadata and not the data itself.
 
