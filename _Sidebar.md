@@ -1,8 +1,9 @@
 OpenGHG
 - [Architecture](OpenGHG-Architecture)
-  - [Dependencies](dependencies)
-  - [Architecture-Metadata](architecture-metadata)
+  - [Submodule dependencies](dependencies)
   - [Metadata](https://github.com/openghg/openghg/wiki/Metadata)
+    - [Metadata workflow](architecture-metadata)
+  - [Convert data to internal format](Convert-data-to-internal-format.md)
   - [Use cases](https://github.com/openghg/openghg/wiki/Use-cases)
   - [Glossary](Glossary)
   - [Meeting notes](Architecture-meeting)
