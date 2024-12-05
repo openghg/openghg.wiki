@@ -6,6 +6,12 @@ OpenGHG is a framework to standardise, store, analyse and visualise gas species 
 
 The object store is currently the main mechanism for storing data. On a local system this is typically a folder where the formatted data is saved, alongside additional details.
 
+Users can add to and read from multiple object stores. Multiple users can also access individual object stores.
+
+Current documentation details:
+ - [Managing object stores](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Managing_object_store/Managing_object_stores.rst)
+ - [Changing object store [path]](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Managing_object_store/Changing_object_store.rst)
+
 ## Data types
 
 Storing data is currently built around the concept of data types, where each data type represents an expected data format. Each data type is expected to be associated within a minimum set of key words which can be used to describe this.
@@ -28,7 +34,10 @@ Metadata is the labeling and informational system by which the data in the objec
 
 For more details on the different forms this takes see the [Metadata section](https://github.com/openghg/openghg/wiki/Metadata).
 
-### Standardise
+Current documentation details:
+ - [Metadata and attributes [surface only]](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Adding_data/Metadata_and_attributes.rst)
+
+### Standardisation framework
 
 One way to add data to the object store is to use the standardise framework using the appropriate data type specific standardise function.
 
@@ -42,9 +51,11 @@ At the moment each parse function must provide the following output:
 
 *Add more details in a standardise wiki section*
 
-*Add link to front-facing documentation sections as appropriate*
+Current documentation details:
+ - [Adding observation data](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Adding_data/Adding_observation_data.rst)
+ - [Adding ancillary spatial data](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Adding_data/Adding_ancillary_data.rst)
 
-### Transform
+### Transformation framework
 
 For some data sources, it will be possible to produce multiple different outputs which could be useful to store within the object store. This could include creating flux maps for different regions from a global flux map such as EDGAR.
 
@@ -52,19 +63,19 @@ This works in a similar way to standardise where an appropriate parse function i
 
 *Add more details in a transformation wiki section including standardise vs transform*
 
-*Add link to front-facing documentation sections as appropriate*
+Current documentation details: [Creating data from databases](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Adding_data/Creating_data_from_databases.rst)
+
+### Remote retrieval framework
+
+Data can be retrieved from remote sources including ICOS and CEDA. This is currently largely treated as a separate workflow with some links into the later steps of standardising and storing the data.
+
+Current documentation details: [Retrieving remote data](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Exploring_data/Retrieving_remote_data.rst)
 
 ### Populate
 
 Populate from the GlobalView ObsPack.
 
-*Add link to front-facing documentation sections as appropriate*
-
-### Remote retrieval
-
-Data can be retrieved from remote sources including ICOS and CEDA. This is currently largely treated as a separate workflow with some links into the later steps of standardising and storing the data.
-
-*Add link to front-facing documentation sections as appropriate*
+Current documentation details: [Explore NOAA ObsPack](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Exploring_data/Explore_NOAA_ObsPack.rst)
 
 # Retrieving data
 
@@ -74,6 +85,8 @@ Using the search and retrieve method provides the data in the same format as thi
 
 Using the get functions applies some updates to the data to allow this to run better within an inversion. These methods are also more strict about the data retrieved raising an error is there is ambiguity.
 
+Current documentation details: [Searching and plotting](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Exploring_data/Searching_and_plotting.rst)
+
 # Analysing data
 
 One of the purposes of OpenGHG is to bring together the different data inputs typically used for inversions. This includes finding the appropriate associated data to be create the appropriate matrices for this.
@@ -82,6 +95,12 @@ The ModelScenario object has been built to allow linking and alignment of the ap
 
 *Add more details in a ModelScenario wiki section*
 
+Current documentation details:
+ - [Comparing with emissions](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Analysing_data/Comparing_with_emissions.rst)
+ - [Working with CO2](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Analysing_data/Working_with_co2.rst)
+
 # Updating data
 
 There is some ability to update details surrounding the data within the object store but this is typically the metadata and not the data itself.
+
+Current documentation details: [Managing data](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Managing_object_store/Managing_data.rst)
