@@ -12,24 +12,13 @@ Users can add to and read from multiple object stores. Multiple users can also a
 
 ### Creating a new object store or accessing an existing one
 
+Submodules: `util._cli`, `util._user`
+
 To create a new object store or access an existing one, this is currently set up using the `openghg` command line interface with the `--quickstart` flag.
-
-```
-$ openghg --quickstart
-
-OpenGHG configuration
----------------------
-
-INFO:openghg.util:We'll first create your user object store.
-
-Enter path for object store (default /home/gareth/openghg_store):
-Would you like to add another object store? (y/n): n
-INFO:openghg.util:Configuration written to /home/gareth/.config/openghg/openghg.conf
-```
 
 This creates an `.openghg/openghg.conf` file which contains the configuration details for local object stores. This includes the path to each store, the short name for the object store (the `store` name) and the internally set permissions ("r" or "rw"). Note the permissions do not necessarily correspond to the user's own permissions associated with the folder but are used to indicate whether you expect to be able to write to a given object store.
 
-The first time the quickstart command is is run will set up a new user object store. By default, this creates a new folder in the user's home area called "openghg_store" with a `store` name of "user". Running this again, allows additional object stores to be created or to access existing object stores.
+The first time the `openghg --quickstart` command is run will set up a new user object store. By default, this creates a new folder in the user's home area called "openghg_store" with a `store` name of "user". Running this again, allows additional object stores to be created or to access existing object stores.
 
 Current documentation details:
  - [Managing object stores](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Managing_object_store/Managing_object_stores.rst)
