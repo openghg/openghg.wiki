@@ -5,7 +5,7 @@ To ensure uniformity across all data types, a parser framework is introduced for
 
 # 2. Supply dataset to standardisation:
 This is an alternative option to supplying file path. Users with their processed dataset from the file will be passed directly to the standardisation function. Below are the required changes/already implemented changes to the framework update.
-## MetadataAndData objects: 
+## MetadataAndData objects `parsed_output_adapter`: 
 The output of parser functions has been changed to a list of MetadataAndData objects. Previously, the output was a nested dictionary.
 ## Centralising of metadata merging, syncing of metadata and attributes, validating the data and storing the data
 Within the data type class `read_file` functions this follows the steps of:
@@ -18,3 +18,10 @@ Within the data type class `read_file` functions this follows the steps of:
 We would like to split out steps 2-5 into a separate method to disentangle the "reading from file / parsing" and the "store and validate" steps.
 
 This could initially be applied at the store level (e.g. ObsSurface, ..) but also works towards being able to centralise this on the BaseStore class.
+
+# 3. Creating `standardise_data` beside other standardisation method
+Dataset outside of OpenGHG can be added through standardise_data method.
+The `Dataset + inputs` will be passed to parsed_output_adapter OR Dataset passed through read_file method 
+The parser framework for these will pass the Dataset through (`parse_openghg`/`parse_default) 
+This means every datatype should have (`parse_openghg`/`parse_default).
+Parser discussed above should have filepath & dataset as an argument 
