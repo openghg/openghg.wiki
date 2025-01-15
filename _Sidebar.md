@@ -8,7 +8,6 @@ OpenGHG
   - [Use cases](https://github.com/openghg/openghg/wiki/Use-cases)
   - [Glossary](Glossary)
   - [Meeting notes](Architecture-meeting)
-
 - [Topics](Topics)
   - [Surface parse functions](Surface-parse-functions)
   - [Search](Search)
