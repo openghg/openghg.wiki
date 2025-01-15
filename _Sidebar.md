@@ -8,7 +8,7 @@ OpenGHG
   - [Use cases](https://github.com/openghg/openghg/wiki/Use-cases)
   - [Glossary](Glossary)
   - [Meeting notes](Architecture-meeting)
-  - [Updated Standardisation framework](https://github.com/openghg/openghg/wiki/Updated-Standardisation-Framework)
+
 - [Topics](Topics)
   - [Surface parse functions](Surface-parse-functions)
   - [Search](Search)
@@ -19,6 +19,7 @@ OpenGHG
     - [Storage](storage)
   - [Time periods and time series frequencies](Time-periods-frequencies)
   - [Measurement Uncertainties](Measurement-uncertainties)
+  - [Updated Standardisation framework](https://github.com/openghg/openghg/wiki/Updated-Standardisation-Framework)
 - [User guide](User-guide)
 - [Workflow ideas](Workflow-ideas)
 
