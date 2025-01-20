@@ -25,3 +25,51 @@ The `Dataset + inputs` will be passed to parsed_output_adapter OR Dataset passed
 The parser framework for these will pass the Dataset through (`parse_openghg`/`parse_default) 
 This means every datatype should have (`parse_openghg`/`parse_default).
 Parser discussed above should have filepath & dataset as an argument 
+
+# 4. Enhancing Uniformity Across Input Tracks
+
+Initial Plan:
+
+![OpenGHG Architecture](https://github.com/user-attachments/assets/77ba5c2d-addd-4e35-8d30-2728abea3cc1)
+
+
+Currently, data input can occur via the standardise_module, transform_module, and retrieve_module. Each module presently implements its own file-standardising logic. Moving forward, the proposed architecture introduces a unified parser framework. This approach will:
+
+* Ensure uniform data formatting by supplying the output of the above three modules to the parser framework.
+
+* Add consistent metadata and attributes to all inputs.
+
+* Consolidate outputs from the parser with additional user-provided metadata before passing them to the attribute assignment function.
+
+* Within the attribute assignment function, all metadata and attribute syncing will be finalized. Once formatted, the data will undergo validation before being stored in the object store.
+
+# 5. Modularising `read_file()` and `BaseStore`:
+
+Each data type class includes a read_file or read_data method. These methods utilize functions such as:
+
+* check_if_need_new_version(if_exists, save_current): Verifies if a new version of the data is required.
+
+* define_standardise_parsers(): Establishes parsers for standardization.
+
+* check_and_set_null_variable(): Identifies and handles null variables.
+
+* split_function_inputs(): Divides input data for processing.
+
+* validate_data(): Ensures the data meets validation criteria.
+
+* align_metadata_attributes(): Synchronizes metadata and attributes.
+
+* assign_data(): Assigns data to its respective structures.
+
+Several of these functions are generic across all data type classes. Consolidating these into the BaseStore class will:
+
+* Enhance modularity.
+
+* Simplify the read_file and BaseStore class structure.
+
+Next Steps:
+
+A revised, detailed version of the architecture is shown below. This will evolve based on future discussions and additional inputs.
+
+
+
