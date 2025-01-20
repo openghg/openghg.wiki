@@ -1,4 +1,4 @@
-Here, we explore three distinct approaches to updating the standardisation process:
+Here, we explore distinct approaches to update the standardisation process:
 
 # 1. Parser Framework:
 To ensure uniformity across all data types, a parser framework is introduced for standardising data. This framework enables users to write their custom parsers, making the standardisation process more flexible and adaptable. The earlier requirement of passing metadata directly to parsers has been deprecated. Instead, users can specify custom keys when adding data to the object store, shifting this functionality to the store level for improved modularity. Additionally, the task of resolving mismatches between attributes and metadata has been separated from the assign attributes function. Synchronization of metadata and attribute mismatches is handled at the store level, ensuring a more streamlined and efficient process.
