@@ -1,10 +1,20 @@
 # Formatting
 
-At the moment formatting of general input strings is mainly done via the `clean_string` function within the `openghg.util` submodule.
+Submodules: `openghg.util`
 
-For specific keywords, additional checks will be applied to ensure they are formatted in a paricular way.
+Functions: `openghg.util.clean_string` (within `openghg/util/_strings.py`)
+
+At the moment formatting of general input strings is mainly done via the `clean_string` function. This makes strings lowercase and removes characters like spaces.
+
+For specific keywords, additional checks will be applied to ensure they are formatted in a particular way.
+
+## Species
+
+Functions: `openghg.util.` (within `openghg.util._species.py`)
 
 ## Inlet
+
+Functions: `openghg.util.format_inlet` (within `openghg/util/_inlet.py`)
 
 For the `inlet` keyword this will be stored in the format:
 
@@ -21,6 +31,18 @@ Due to this the `inlet` input value must be supplied in one of the following for
 
 When searching this formatting will also be applied so these values can be matched.
 
-## Sampling period 
+## Sampling period
 
-*check details*
+Functions: `openghg.util.evaluate_sampling_period` (within `openghg/util/_time.py`)
+
+*check and add details*
+
+## Data level
+
+Functions: `openghg.util.format_data_level` (within `openghg.util/_data_level.py`)
+
+*check and add details*
+
+## Known gaps / issues
+
+ - The concept of `sampling_period` is used for obs data and `time_period` is used otherwise. The same formatting idea is not necessarily applied to both though it may be appropriate to do so.
