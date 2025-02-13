@@ -2,7 +2,7 @@ While running operations in OpenGHG this will write information, warnings and er
 
 ## Logger
 
-This makes use of the Python `logging` module. Globally, the logger is set up to output to screen at the warning level and to the openghg.log file at the debug (maximum detail) level. This may be set to different levels within the individual files. This writes each message with the format:
+This makes use of the Python `logging` module. Globally, the logger is set up to output to screen at the warning level and to the openghg.log file at the debug (maximum detail) level. Details of levels can be found within the [logging module documentation](https://docs.python.org/3/library/logging.html#levels). This may be set to different levels within the individual files. This writes each message with the format:
 
     "%(asctime)s:%(levelname)s:%(name)s:%(message)s"
 
@@ -25,7 +25,17 @@ When raising an error or an exception, we should aim for the details of this to 
 
 ### Print to screen
 
-Because the logger is set up to print output to screen for a certain level of logging (and above) print statements should be avoided and instead should be directed through the `logger.`
+Because the logger is set up to print output to screen for a certain level of logging (and above) print statements should be avoided and instead should be directed through the `logger`.
+
+```
+logger.warning(f"Unable to add {data_type} data based on keywords supplied.")
+```
+
+By default, only `logger` messages set to "WARNING" or above will be printed but each `logger` can be updated to a different level:
+
+```
+logger.setLevel(logging.INFO)
+```
 
 ### Known issue - running the tests
 
