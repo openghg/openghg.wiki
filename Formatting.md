@@ -1,10 +1,10 @@
-# Formatting
-
 Submodules: `openghg.util`
+
+## General
 
 Functions: `openghg.util.clean_string` (within `openghg/util/_strings.py`)
 
-At the moment formatting of general input strings is mainly done via the `clean_string` function. This makes strings lowercase and removes characters like spaces.
+At the moment formatting of general input strings is mainly done via the `clean_string` function. This makes strings lowercase and removes characters like spaces. This should be applied to metadata where appropriate (but should not necessarily be applied to the attributes which are stored within the netcdf files).
 
 For specific keywords, additional checks will be applied to ensure they are formatted in a particular way.
 
