@@ -10,7 +10,9 @@ For specific keywords, additional checks will be applied to ensure they are form
 
 ## Species
 
-Functions: `openghg.util.` (within `openghg.util._species.py`)
+Functions: `openghg.util.synonyms` (within `openghg.util._species.py`)
+
+*check and add details*
 
 ## Inlet
 
@@ -30,6 +32,10 @@ Due to this the `inlet` input value must be supplied in one of the following for
  - {NUM} (as float or int) (*check that is correct*)
 
 When searching this formatting will also be applied so these values can be matched.
+
+## Site
+
+*check and add details* - is this actually formatted beyond general formatting or is this just checked against openghg_defs / `site_info.json`?
 
 ## Sampling period
 
