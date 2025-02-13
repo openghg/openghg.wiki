@@ -3,7 +3,7 @@ OpenGHG
   - [Submodule dependencies](dependencies)
   - [Metadata](https://github.com/openghg/openghg/wiki/Metadata)
     - [Metadata workflow](architecture-metadata)
-  - [Convert data to internal format](Convert-data-to-internal-format)
+  - [Internal format](Internal-format)
   - [Formatting](Formatting)
   - [Retrieving data](Retrieving-data)
   - [ModelScenario](ModelScenario)
