@@ -5,6 +5,7 @@ OpenGHG
     - [Metadata workflow](architecture-metadata)
   - [Convert data to internal format](Convert-data-to-internal-format)
   - [ModelScenario](ModelScenario)
+  - [Logging](Logging)
   - [Use cases](https://github.com/openghg/openghg/wiki/Use-cases)
   - [Glossary](Glossary)
   - [Meeting notes](Architecture-meeting)
