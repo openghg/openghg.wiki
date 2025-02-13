@@ -4,6 +4,7 @@ OpenGHG
   - [Metadata](https://github.com/openghg/openghg/wiki/Metadata)
     - [Metadata workflow](architecture-metadata)
   - [Convert data to internal format](Convert-data-to-internal-format)
+  - [Formatting](Formatting)
   - [Retrieving data](Retrieving-data)
   - [ModelScenario](ModelScenario)
   - [Logging](Logging)
