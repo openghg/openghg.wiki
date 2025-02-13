@@ -30,11 +30,11 @@ These differ from the search and retrieve approach by:
 
 For searching, cleaning methods are often applied to the keyword inputs to ignore uppercase and additional spaces within strings.
 
+See [Formatting section](https://github.com/openghg/openghg/wiki/Formatting) for more details of this.
+
 ### Considerations
 
 Formatting is currently completed using the `clean_string` function (within `openghg.util` submodule) but this is somewhat done on an ad-hoc basis. There would be multiple entry points for data keywords where formatting would need to be applied.
-
-See also *Formatting section*
 
 ## Known issues
 
