@@ -55,7 +55,7 @@ use the keys to sort.
 
 ## Decorators
 
-(This section is mostly based off of section 5.18 of /Python Distilled/ by David Beazley, as well as
+(This section is mostly based off of section 5.18 of "Python Distilled" by David Beazley, as well as
 some examples from our code base.)
 
 A decorator is a function that creates a wrapper around another function.
@@ -95,6 +95,8 @@ Here is a simple concrete example:
 Calling square
 100
 ```
+Using `*args` and `**kwargs` is the common pattern, since it avoids needing know the specifics of the signature of `func`.
+There is a special method for adding typing hints to this kind of function, which we will mention later.
 
 There is a slight problem here: the docstring of `square` has been replaced by the docstring
 of `call`:
@@ -123,6 +125,8 @@ To fix this, we use the `wraps` decorator from `functools`:
 >>> square.__doc__
 Square the value of x
 ```
+
+### Decorators that take an argument
 
 Notice that the `wraps` decorator takes an argument.
 This means that `wraps(func)` is a function that maps functions to functions.
@@ -177,3 +181,85 @@ Data variables:
     x_mean   float64 8B 2.0
 
 ```
+
+### Registry pattern
+Another common pattern is "registering" functions or classes:
+```
+>>> registry = {}
+>>> 
+>>> def register(func):
+>>>     registry[func.__name__] = func
+>>>     return func
+
+>>> @register
+>>> def square(x):
+>>>     return x * x
+
+>>> @register
+>>> def cube(x):
+>>>     return x * x * x
+
+>>> registry
+{'square': <function __main__.square(x)>, 'cube': <function __main__.cube(x)>}
+```
+Note that we don't use `wraps` here because the decorator `register` actually returns the
+same function that is passed in.
+
+### Type hints for decorators
+A final word on type hints.
+(See the docs for more info: [annotating callable objects](https://docs.python.org/3/library/typing.html#annotating-callable-objects).)
+
+Decorators are "Callables" that take other Callables as arguments.
+To indicator the dependence of the wrapper function's arguments on the wrapped
+function's arguments, we must use `ParamSpec`.
+(The following example also uses a `TypeVar` to make the return type generic.)
+
+This is how we would add type hints to the `trace` example:
+```
+from collections.abc import Callable
+from typing import ParamSpec, TypeVar
+
+T = TypeVar("T")
+P = ParamSpec("P")
+
+def trace(func: Callable[P, T]) -> Callable[P, T]:
+    @wraps(func)
+    def call(*args: P.args, **kwargs: P.kwargs) -> T:
+        print("Called", func.__name__)
+        return func(*args, **kwargs)
+    return call
+```
+
+To use specific arguments from the wrapped function, as well as possible `args` and `kwargs`, we can
+use `Concatenate`.
+Here is an example that adds an attribute to a dataset returned by a function, where the value of the attribute
+added is a parameter passed to the wrapped function:
+```
+from typing import Concatenate
+
+P = ParamSpec("P")
+
+ResampleFunctionType = Callable[Concatenate[xr.Dataset, str, P], xr.Dataset]
+
+
+def add_averaging_period_attrs(func: ResampleFunctionType) -> ResampleFunctionType:
+    """Decorator to add averaging attributes to result of resampling function."""
+
+    @wraps(func)
+    def wrapper(ds: xr.Dataset, averaging_period: str, *args: P.args, **kwargs: P.kwargs) -> xr.Dataset:
+        avg_attrs = {"averaged_period_str": averaging_period}
+        return func(ds, averaging_period, *args, **kwargs).assign_attrs(avg_attrs)
+
+    return wrapper
+
+@add_averaging_attrs
+def mean_resample(ds: xr.Dataset, averaging_period: str) -> xr.Dataset:
+    """Resample to mean over averaging period."""
+    ds_resampled = ds.resample(time=averaging_period).mean(skipna=False, keep_attrs=True)
+    return ds_resampled
+```
+
+Since the function(s) we want to wrap always take a `xr.Dataset` as their first argument, and a string
+as their second argument, we describe their signature as `Concatenate[xr.Dataset, str, P]`.
+This allows functions with more than these two arguments to be wrapper, but also guarantees that our
+type checker can tell if the wrapper function can be applied to a particular function.
