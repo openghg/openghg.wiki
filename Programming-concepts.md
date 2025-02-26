@@ -242,7 +242,7 @@ P = ParamSpec("P")
 ResampleFunctionType = Callable[Concatenate[xr.Dataset, str, P], xr.Dataset]
 
 
-def add_averaging_period_attrs(func: ResampleFunctionType) -> ResampleFunctionType:
+def add_averaging_period_attr(func: ResampleFunctionType) -> ResampleFunctionType:
     """Decorator to add averaging attributes to result of resampling function."""
 
     @wraps(func)
@@ -252,7 +252,7 @@ def add_averaging_period_attrs(func: ResampleFunctionType) -> ResampleFunctionTy
 
     return wrapper
 
-@add_averaging_attrs
+@add_averaging_period_attr
 def mean_resample(ds: xr.Dataset, averaging_period: str) -> xr.Dataset:
     """Resample to mean over averaging period."""
     ds_resampled = ds.resample(time=averaging_period).mean(skipna=False, keep_attrs=True)
@@ -261,5 +261,5 @@ def mean_resample(ds: xr.Dataset, averaging_period: str) -> xr.Dataset:
 
 Since the function(s) we want to wrap always take a `xr.Dataset` as their first argument, and a string
 as their second argument, we describe their signature as `Concatenate[xr.Dataset, str, P]`.
-This allows functions with more than these two arguments to be wrapper, but also guarantees that our
+This allows functions with more than these two arguments to be wrapped, but also guarantees that our
 type checker can tell if the wrapper function can be applied to a particular function.
