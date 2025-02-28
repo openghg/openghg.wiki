@@ -1,0 +1,2 @@
+See: [General Meeting Notes](https://uob.sharepoint.com/:w:/r/teams/grp-hugs/Shared%20Documents/OpenGHG_meetings/[General_OpenGHG_minutes.docx](https://uob.sharepoint.com/:w:/r/teams/grp-hugs/Shared%20Documents/OpenGHG_meetings/General_OpenGHG_minutes.docx?d=w0db0ce26105345669df5628d2bdcdf46&csf=1&web=1&e=beqcRD)?d=w0db0ce26105345669df5628d2bdcdf46&csf=1&web=1&e=beqcRD) on our internal Sharepoint (limited access)
+
