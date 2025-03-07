@@ -36,6 +36,11 @@ To determine the period represented by each observation time point, the attribut
 
 If these attributes are (a) not found, (b) have values indicating they are not set, this will attempt to infer the sampling period from the data frequency.
 
+Current workflow: 
+![image](https://github.com/user-attachments/assets/47d5113a-fe35-4645-8594-3ca0adbd197d)
+
+*Update this to include code or diagram rather than image*
+
 # Future plans
 
 Within an inversion system we will often run with data from multiple measurement inputs. For this we need to consider how we could create a super object which can contain and link multiple ModelScenario objects. Within `openghg_inversions` at the moment this is done using a dictionary syntax (akin to the original [acrg](https://github.com/ACRG-Bristol/acrg) repository set up) so a first step could be to mimic this setup before building on it.
