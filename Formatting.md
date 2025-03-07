@@ -52,3 +52,4 @@ Functions: `openghg.util.format_data_level` (within `openghg.util/_data_level.py
 ## Known gaps / issues
 
  - The concept of `sampling_period` is used for obs data and `time_period` is used otherwise. The same formatting idea is not necessarily applied to both though it may be appropriate to do so.
+ - `platform` should also be incorporated as a formatted piece of data - we will want to determine what are appropriate inputs for this and make those clear (e.g. "satellite", "surface-flask" or "flask", "surface-insitu" or "site" or "insitu"). We could restrict this or just advise.
