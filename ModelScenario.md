@@ -37,7 +37,7 @@ To determine the period represented by each observation time point, the attribut
 If these attributes are (a) not found, (b) have values indicating they are not set, this will attempt to infer the sampling period from the data frequency.
 
 Current workflow: 
-![image](https://github.com/user-attachments/assets/47d5113a-fe35-4645-8594-3ca0adbd197d)
+![image](https://github.com/user-attachments/assets/614dc9c0-1b08-4066-ac5a-eff2ee055cf1)
 
 *Update this to include code or diagram rather than image*
 
