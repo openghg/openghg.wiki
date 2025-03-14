@@ -21,7 +21,7 @@ e.g. methane
    - 4 curtains for edge of domain
    - specific to the species
 
-* - aims to be regular though may have gaps if instrument is down or data has been removed due to flagging.
+`*` aims to be regular though may have gaps if instrument is down or data has been removed due to flagging.
 
 ## Flask data
 
