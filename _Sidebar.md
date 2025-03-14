@@ -15,6 +15,7 @@ OpenGHG
   - [Logging](Logging)
   - [Glossary](Glossary)
 - [Use cases](https://github.com/openghg/openghg/wiki/Use-cases)
+  - [ModelScenario](UseCases-ModelScenario)
 - [Topics](Topics)
   - [Surface parse functions](Surface-parse-functions)
   - [Search](Search)
