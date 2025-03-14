@@ -52,6 +52,82 @@ Validates an xarray.Dataset against the defined schema.
 ## Flux
 
 ## Footprint
+### `schema`
+
+#### Description:
+Defines the schema for footprint datasets, ensuring consistency and correctness in data storage.
+
+#### Arguments:
+  **particle_locations**: Includes particle location variables (True by default).
+
+  **high_spatial_resolution**: Indicates if the footprint has high spatial resolution.
+
+  **time_resolved**: Indicates if the footprint includes "high time resolution" data.
+
+  **short_lifetime**: Indicates if the footprint tracks short-lived species.
+
+#### Details:
+
+*  Standard Footprint Data:
+  
+   **fp**: Standard footprint variable (time, lat, lon).
+  
+   **Data Type**: np.floating
+
+* High Spatial Resolution Footprint:
+
+   **fp_low**: Low-resolution footprint (time, lat, lon).
+
+   **fp_high**: High-resolution footprint (time, lat_high, lon_high).
+
+   **Data Type**: np.floating
+
+* High Time Resolution Footprint:
+
+  **fp_HiTRes**: Footprint variable including an additional hourly back dimension (time, lat, lon, H_back).
+
+  **H_back**: Hourly back dimension index.
+
+  **Data Type**: np.floating, np.number
+
+* Particle Location Data:
+
+  **particle_locations_n**, **particle_locations_e**, **particle_locations_s**, **particle_locations_w**: Four-directional particle location data (time, lat, lon, height).
+
+  **height**: Height dimension.
+
+  **Data Type**: np.floating
+
+* Short-Lived Species Tracking:
+
+  **mean_age_particles_n, mean_age_particles_e, mean_age_particles_s, mean_age_particles_w**: Particle age tracking (time, lat, lon, height).
+  
+  **Data Type**: np.floating
+
+* Coordinate Data Types:
+  
+  **lat, lon, lat_high, lon_high**: np.floating
+  
+  **time**: np.datetime64
+
+#### Returns: object defining the expected structure of footprint datase
+
+### `validate_data`
+
+#### Description:
+Validates an xarray.Dataset against the defined footprint schema.
+
+#### Arguments:
+  **data**: The dataset to validate.
+  **particle_locations**, **high_spatial_resolution**, **time_resolved**, **short_lifetime**: Processing options.
+
+#### Details:
+* Calls Footprints.schema() to retrieve the expected schema.
+* Uses data_schema.validate_data(data) to enforce constraints.
+* Ensures the dataset contains required variables and follows expected dimensions.
+* Raises an error if variables are missing or formatted incorrectly.
+
+#### Returns: None, raises ValueError if schema fails
 
 Dependent on the type of footprint
 
