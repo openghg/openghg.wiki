@@ -8,6 +8,7 @@ OpenGHG
   - [Populate](Populate)
   - [Internal format](Internal-format)
   - [Formatting](Formatting)
+  - [Data lookup configuration](Data-lookup-config)
   - [Meta store](Meta-store)
   - [Object store](Object-store)
   - [Retrieving data](Retrieving-data)
