@@ -33,6 +33,13 @@ Due to this the `inlet` input value must be supplied in one of the following for
 
 When searching this formatting will also be applied so these values can be matched.
 
+By default there are [two special identifier keywords](https://github.com/openghg/openghg/blob/devel/openghg/util/_inlet.py#L109) which will not be checked against this format:
+ - "multiple" - represents more than one inlet height
+ - "column" - represents column data rather than a specific inlet
+
+This is to allow these special identifiers to be included when appropriate.
+
+
 ## Site
 
 *check and add details* - is this actually formatted beyond general formatting or is this just checked against openghg_defs / `site_info.json`?
