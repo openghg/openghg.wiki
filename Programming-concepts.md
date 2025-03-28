@@ -18,14 +18,14 @@ By default, Python will sort an array of strings alphabetically:
 We can sort by the length of words by passing the `key` argument to `sorted`:
 ```
 >>> sorted(arr, key=lambda x: len(x))
-["catch", "band", "arr"]
+["catch", "band", "ant"]
 ```
 This is exactly the same as defining a key explicitly:
 ```
 >>> def key_func(x: str) -> int:
 >>>     return len(x)
 >>> sorted(arr, key=key_func)
-["catch", "band", "arr"]
+["catch", "band", "ant"]
 ```
 Using a lambda function means we don't need to define the throwaway function `key_func`.
 
