@@ -75,6 +75,8 @@ This is currently included as:
   - "balloon-flask"
   - "mobile-flask"
 
+Formatting platform correctly is important as this is used as a way to determine how to align data - see [ModelScenario - Aligning Datasets section](https://github.com/openghg/openghg/wiki/ModelScenario#aligning-datasets) for more details/
+
 ## Known gaps / issues
 
  - The concept of `sampling_period` is used for obs data and `time_period` is used otherwise. The same formatting idea is not necessarily applied to both though it may be appropriate to do so.
