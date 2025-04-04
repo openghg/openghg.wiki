@@ -102,3 +102,34 @@ Currently, all column data is passed through the `openghg` parser.
 | `filters`           | Apply filters to data (default: none)<br>See [Zarr filters](https://zarr.readthedocs.io/en/stable/tutorial.html#filters) |
 | `chunks`            | Chunking schema, e.g., `{"time": 100}`<br>See [chunking guide](https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking) |
 | `optional_metadata` | Extra metadata (e.g., `{"project": "paris"}`) |
+
+## 1. Standardisation of Boundary Conditions data
+
+> **API_NAME** = `standardise_bc`
+---
+
+### Data Defining Arguments
+
+| Argument Name       | Description |
+|---------------------|-------------|
+| `filepath`          | Path of boundary conditions file |
+| `species`           | Species name |
+| `bc_input`          | Input used to create boundary conditions. For example:<br> - Model name such as `"MOZART"` or `"CAMS"`<br> - Description such as `"UniformAGAGE"` (uniform values based on AGAGE average) |
+| `domain`            | Region for boundary conditions |
+| `source_format`     | Type of data being input, e.g., `"openghg"` (internal format) |
+| `period`            | Period of measurements; inferred from time coordinates if not passed |
+| `continuous`        | Whether time stamps must be continuous |
+
+### Data Treatment Arguments
+| Argument Name       | Description |
+|---------------------|-------------|
+| `store`             | Name of store to write to |
+| `if_exists`         | What to do if existing data is present:<br> - `"auto"`: checks for overlap<br>&nbsp;&nbsp;&nbsp;&nbsp;- Adds if no overlap<br>&nbsp;&nbsp;&nbsp;&nbsp;- Raises `DataOverlapError` if there is an overlap<br> - `"new"`: Only include new data<br> - `"combine"`: Merge new data into existing |
+| `save_current`      | Whether to save the current data form:<br> - `"auto"`: Depends on `if_exists`<br> - `"yes"` / `"y"`: Save current version as previous<br> - `"no"` / `"n"`: Allow current to be updated or deleted |
+| `overwrite`         | **Deprecated** – replaced by `if_exists="new"` |
+| `force`             | Force adding of data even if identical to stored data |
+| `compression`       | Enable compression in the store |
+| `compressor`        | Custom compressor to use (default is `Blosc(cname="zstd", clevel=5, shuffle=Blosc.SHUFFLE)`)<br>See [Zarr compressor docs](https://zarr.readthedocs.io/en/stable/api/codecs.html) |
+| `filters`           | Filters to apply on storage (default: none)<br>See [Zarr filters](https://zarr.readthedocs.io/en/stable/tutorial.html#filters) |
+| `chunks`            | Chunking schema for storage, e.g., `{"time": 100}`.<br>If `None`, OpenGHG sets it automatically.<br>To disable chunking, pass an empty dictionary.<br>See [chunking guide](https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking) |
+| `optional_metadata` | Additional tags to distinguish added data, e.g., `{"project":
