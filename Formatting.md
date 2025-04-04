@@ -56,7 +56,25 @@ Functions: `openghg.util.format_data_level` (within `openghg.util/_data_level.py
 
 *check and add details*
 
+## Platform
+
+Functions: `openghg.util.format_platform` (within `openghg.util._platform.py`)
+
+Platform is used to describe the platform and way the data has been measured. This terminology was originally included for satellite data but has now been expanded to incorporate other observation data types.
+
+This is currently included as:
+
+- For "surface" data:
+  - "surface-insitu"
+  - "surface-flask"
+- For "column" data:
+  - "satellite"
+  - "column-insitu" / "column"
+- For "mobile" data*:
+  - "aircraft-flask"
+  - "balloon-flask"
+  - "mobile-flask"
+
 ## Known gaps / issues
 
  - The concept of `sampling_period` is used for obs data and `time_period` is used otherwise. The same formatting idea is not necessarily applied to both though it may be appropriate to do so.
- - `platform` should also be incorporated as a formatted piece of data - we will want to determine what are appropriate inputs for this and make those clear (e.g. "satellite", "surface-flask" or "flask", "site-column", "surface-insitu" or "site" or "insitu"). We could restrict this or just advise. Currently, we have some platforms listed under `site_info.json` particular to specific sites. However, we need to have a formatting function which picks the relevant platform for the data_types.
