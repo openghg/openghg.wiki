@@ -1,6 +1,7 @@
 # Standardise
 The standardised framework consists of different APIs for users to interact. Each API is configured to handle specific data types. Below is the list of data types handled in OpenGHG.
-* Surface - `standardise_surface` - Add link to page describing more about this api
+>NOTE: Click on the following API's to learn more
+* Surface - [`standardise_surface`](https://github.com/openghg/openghg/wiki/Standardisation-API's#1-standardisation-of-surface-data)
 * Column - `standardise_column`- Add link to page describing more about this api
 * Boundary Conditions - `standardise_bc`- Add link to page describing more about this api
 * Footprints - `standardise_footprints`- Add link to page describing more about this api
