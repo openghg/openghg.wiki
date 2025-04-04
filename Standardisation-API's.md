@@ -103,7 +103,7 @@ Currently, all column data is passed through the `openghg` parser.
 | `chunks`            | Chunking schema, e.g., `{"time": 100}`<br>See [chunking guide](https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking) |
 | `optional_metadata` | Extra metadata (e.g., `{"project": "paris"}`) |
 
-## 1. Standardisation of Boundary Conditions data
+## 3. Standardisation of Boundary Conditions data
 
 > **API_NAME** = `standardise_bc`
 ---
