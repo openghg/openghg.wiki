@@ -4,7 +4,7 @@ The standardised framework consists of different APIs for users to interact. Eac
 * Surface - [`standardise_surface`](https://github.com/openghg/openghg/wiki/Standardisation-API's#1-standardisation-of-surface-data)
 * Column - [`standardise_column`](https://github.com/openghg/openghg/wiki/Standardisation-API's#2-standardisation-of-column-data)
 * Boundary Conditions - [`standardise_bc`](https://github.com/openghg/openghg/wiki/Standardisation-API's#3-standardisation-of-boundary-conditions-data)
-* Footprints - `standardise_footprints`- Add link to page describing more about this api
+* Footprints - [`standardise_footprints`](https://github.com/openghg/openghg/wiki/Standardisation-API's#3-standardisation-of-footprints-data)
 * Flux - `standardise_flux`- Add link to page describing more about this api
 * Eulerian - `standardise_eulerian`- Add link to page describing more about this api
 * Flux Timeseries - `standardise_flux_timeseries`- Add link to page describing more about this api
