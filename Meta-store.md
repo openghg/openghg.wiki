@@ -14,6 +14,13 @@ Our implementation of this in terms of `TinyDB` extends `search` to allow:
 - searching by applying a predicate (i.e. True/False valued) function to entries
 - searching for entries that *do not* have a particular metadata key
 
+We use the following type aliases in the class diagram:
+- SearchTerms: "Dictionary of key-value pairs to match"
+- Metadata: "Dictionary"
+- QueryResults: "List of dictionaries"
+- Key: "Type of keys used in metadata dictionary; typically just strings."
+   
+
 ``` mermaid
 ---
   config:
@@ -28,10 +35,6 @@ classDiagram
       class Key
       
    }
-   note for SearchTerms "Dictionary of key-value pairs to match"
-   note for Metadata "Dictionary"
-   note for QueryResults "List of dictionaries"
-   note for Key "Type of keys used in metadata dictionary; typically just strings."
    
    class MetaStore{
       <<Abstract>>
