@@ -143,8 +143,7 @@ It handles footprint data from these projects:
 
 The footprints are of two types site and satellite.
 To process satellite footprints arguments like : `satellite`, `obs_region`, `selection` are required to be passed
-                                
-
+ 
 ---
 ### Data Defining Arguments
 
@@ -188,3 +187,35 @@ To process satellite footprints arguments like : `satellite`, `obs_region`, `sel
 |filters| Filters to apply to the data on storage, this defaults to no filtering. See https://zarr.readthedocs.io/en/stable/tutorial.html#filters for more information on picking filters.|
 |optional_metadata| Allows to pass in additional tags to distinguish added data. e.g {"project":"paris", "baseline":"Intem"}|
 |sort_files| Sort multiple files datewise|
+
+## 3. Standardisation of Eulerian data
+
+> **API_NAME** = `standardise_eulerian`
+---
+It handles eulerian modelled data. Currently works on internal openghg format  
+
+---
+### Data Defining Arguments
+
+| Argument Name       | Description |
+|---------------------|-------------|
+|filepath| Path of Eulerian model species output|
+|model| Eulerian model name|
+|species| Species name|
+|source_format| Data format, for example openghg (internal format)|
+|start_date| Start date (inclusive) associated with model run|
+|end_date| End date (exclusive) associated with model run|
+|setup| Additional setup details for run|
+
+### Data Treatment Arguments
+| Argument Name       | Description |
+|---------------------|-------------|
+| `if_exists`         | What to do if existing data is present:<br> - `"auto"`: checks for overlap<br>&nbsp;&nbsp;&nbsp;&nbsp;- Adds if no overlap<br>&nbsp;&nbsp;&nbsp;&nbsp;- Raises `DataOverlapError` if there is an overlap<br> - `"new"`: Only include new data<br> - `"combine"`: Merge new data into existing |
+| `save_current`      | Whether to save the current data form:<br> - `"auto"`: Depends on `if_exists`<br> - `"yes"` / `"y"`: Save current version as previous<br> - `"no"` / `"n"`: Allow current to be updated or deleted |
+| `overwrite`         | **Deprecated** – replaced by `if_exists="new"` |
+| `force`             | Force adding of data even if identical to stored data |
+| `compression`       | Enable compression in the store |
+| `compressor`        | Custom compressor to use (default is `Blosc(cname="zstd", clevel=5, shuffle=Blosc.SHUFFLE)`)<br>See [Zarr compressor docs](https://zarr.readthedocs.io/en/stable/api/codecs.html) |
+| `filters`           | Filters to apply on storage (default: none)<br>See [Zarr filters](https://zarr.readthedocs.io/en/stable/tutorial.html#filters) |
+| `chunks`            | Chunking schema for storage, e.g., `{"time": 100}`.<br>If `None`, OpenGHG sets it automatically.<br>To disable chunking, pass an empty dictionary.<br>See [chunking guide](https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking) |
+| `optional_metadata` | Additional tags to distinguish added data, e.g., `{"project": "Paris" }|
