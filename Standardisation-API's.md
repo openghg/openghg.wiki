@@ -133,3 +133,27 @@ Currently, all column data is passed through the `openghg` parser.
 | `filters`           | Filters to apply on storage (default: none)<br>See [Zarr filters](https://zarr.readthedocs.io/en/stable/tutorial.html#filters) |
 | `chunks`            | Chunking schema for storage, e.g., `{"time": 100}`.<br>If `None`, OpenGHG sets it automatically.<br>To disable chunking, pass an empty dictionary.<br>See [chunking guide](https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking) |
 | `optional_metadata` | Additional tags to distinguish added data, e.g., `{"project":
+
+## 3. Standardisation of Footprints data
+
+> **API_NAME** = `standardise_footprints`
+---
+
+### Data Defining Arguments
+
+| Argument Name       | Description |
+|---------------------|-------------|
+| filepath            | Path(s) of file to standardise |
+| model               |  Model used to create footprint (e.g. NAME or FLEXPART)|
+| domain| Domain of footprints|
+| site| Site name|
+| satellite| Satellite name|
+| obs_region| The geographic region covered by the data ("BRAZIL", "INDIA", "UK").|
+| selection| For satellite only, identifier for any data selection which has been performed on satellite data. This can be based on any form           of filtering, binning etc. but should be unique compared to other selections made e.g. "land", "glint", "upperlimit".|
+| inlet| Height above ground level in metres. Format 'NUMUNIT' e.g. "10m"|
+| height| Alias for inlet. One of height or inlet must be included.|
+| met_model| Underlying meteorlogical model used (e.g. UKV)|
+| species| Species name. Only needed if footprint is for a specific species e.g. co2 (and not inert)|
+| network| Network name|
+| source_format| Format of the input data format, for example acrg_org|
+| period| Period of measurements. Only needed if this can not be inferred from the time coords|
