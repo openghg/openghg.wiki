@@ -6,7 +6,7 @@ The standardised framework consists of different APIs for users to interact. Eac
 * Boundary Conditions - [`standardise_bc`](https://github.com/openghg/openghg/wiki/Standardisation-API's#3-standardisation-of-boundary-conditions-data)
 * Footprints - [`standardise_footprints`](https://github.com/openghg/openghg/wiki/Standardisation-API's#3-standardisation-of-footprints-data)
 * Flux - `standardise_flux`- Add link to page describing more about this api
-* Eulerian - `standardise_eulerian`- Add link to page describing more about this api
+* Eulerian - [`standardise_eulerian`](https://github.com/openghg/openghg/wiki/Standardisation-API's#3-standardisation-of-eulerian-data)
 * Flux Timeseries - `standardise_flux_timeseries`- Add link to page describing more about this api
 
 We have a generalised standardised function, based on the `data_type,` it decides which class of above-listed data types to be invoked.
