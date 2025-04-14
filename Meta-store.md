@@ -23,14 +23,16 @@ Our implementation of this in terms of `TinyDB` extends `search` to allow:
 classDiagram
    namespace Types{
       class SearchTerms
-      note for SearchTerms "Dictionary of key-value pairs to match"
       class Metadata
-      note for Metadata "Dictionary"
       class QueryResults
-      note for QueryResults "List of dictionaries"
       class Key
-      note for Key "Type of keys used in metadata dictionary; typically just strings."
+      
    }
+   note for SearchTerms "Dictionary of key-value pairs to match"
+   note for Metadata "Dictionary"
+   note for QueryResults "List of dictionaries"
+   note for Key "Type of keys used in metadata dictionary; typically just strings."
+   
    class MetaStore{
       <<Abstract>>
       search(search_terms: SearchTerms) QueryResults*
@@ -39,10 +41,12 @@ classDiagram
       update(where: SearchTerms, to_update: Metadata, to_delete: Iterable[Key])*
       select(key: Key) list[Any]
    }
+   
    class TinyDBMetaStore{
       _db: tinydb.TinyDB
       __init__(database: tinydb.TinyDB)
    }
+   
    MetaStore<|..TinyDBMetaStore
 ```
 
