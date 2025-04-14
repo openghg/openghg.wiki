@@ -23,9 +23,13 @@ Our implementation of this in terms of `TinyDB` extends `search` to allow:
 classDiagram
    namespace Types{
       class SearchTerms
+          note "Dictionary of key-value pairs to match"
       class Metadata
+          note "Dictionary"
       class QueryResults
+          note "List of dictionaries"
       class Key
+          note "Type of keys used in metadata dictionary; typically just strings."
    }
    class MetaStore{
       <<Abstract>>
