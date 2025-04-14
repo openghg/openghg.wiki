@@ -132,13 +132,20 @@ Currently, all column data is passed through the `openghg` parser.
 | `compressor`        | Custom compressor to use (default is `Blosc(cname="zstd", clevel=5, shuffle=Blosc.SHUFFLE)`)<br>See [Zarr compressor docs](https://zarr.readthedocs.io/en/stable/api/codecs.html) |
 | `filters`           | Filters to apply on storage (default: none)<br>See [Zarr filters](https://zarr.readthedocs.io/en/stable/tutorial.html#filters) |
 | `chunks`            | Chunking schema for storage, e.g., `{"time": 100}`.<br>If `None`, OpenGHG sets it automatically.<br>To disable chunking, pass an empty dictionary.<br>See [chunking guide](https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking) |
-| `optional_metadata` | Additional tags to distinguish added data, e.g., `{"project":
+| `optional_metadata` | Additional tags to distinguish added data, e.g., `{"project": "Paris" }|
 
 ## 3. Standardisation of Footprints data
 
 > **API_NAME** = `standardise_footprints`
 ---
+It handles footprint data from these projects:  
+**"ACRG" and "PARIS"**.
 
+The footprints are of two types site and satellite.
+To process satellite footprints arguments like : `satellite`, `obs_region`, `selection` are required to be passed
+                                
+
+---
 ### Data Defining Arguments
 
 | Argument Name       | Description |
@@ -157,3 +164,27 @@ Currently, all column data is passed through the `openghg` parser.
 | network| Network name|
 | source_format| Format of the input data format, for example acrg_org|
 | period| Period of measurements. Only needed if this can not be inferred from the time coords|
+
+
+### Data Treatment Arguments
+| Argument Name       | Description |
+|---------------------|-------------|
+|chunks|Chunk schema to use when storing data. It expects a dictionary of dimension name and chunk size, for example {"time": 100}. If None then a chunking schema will be set automatically by OpenGHG. See documentation for guidance on chunking: https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking by OpenGHG as per the TODO RELEASE: add link to documentation. To disable chunking pass an empty dictionary. |
+|continuous|Whether time stamps have to be continuous.|
+|retrieve_met|Whether to also download meterological data for this footprints area.|
+|high_spatial_resolution|Indicate footprints include both a low and high spatial resolution.|
+|time_resolved|Indicate footprints are high time resolution (include H_back dimension). Note this will be set to True automatically for Carbon Dioxide data.|
+|short_lifetime|Indicate footprint is for a short-lived species. Needs species input. Note this will be set to True if species has an associated lifetime.|
+|high_time_resolution|This argument is deprecated and will be replaced in future versions with time_resolved.|
+|store|Name of store to write to|
+|if_exists|What to do if existing data is present. - "auto" - checks new and current data for timeseries overlap - adds data if no overlap - raises DataOverlapError if there is an overlap - "new" - just include new data and ignore previous - "combine" - replace and insert new data into current timeseries|
+|save_current|Whether to save data in current form and create a new version. - "auto" - this will depend on if_exists input ("auto" -> False), (other -> True) - "y" / "yes" - Save current data exactly as it exists as a separate (previous) version - "n" / "no" - Allow current data to updated / deleted |
+|overwrite| Deprecated. This will use options for if_exists="new".|
+|force|Force adding of data even if this is identical to data stored.|
+|sort|Sort data in by time|
+|drop_duplicates|Drop duplicate timestamps, keeping the first value|
+|compression| Enable compression in the store|
+|compressor| A custom compressor to use. If None, this will default to `Blosc(cname="zstd", clevel=5, shuffle=Blosc.SHUFFLE)`. See https://zarr.readthedocs.io/en/stable/api/codecs.html for more information on compressors.
+|filters| Filters to apply to the data on storage, this defaults to no filtering. See https://zarr.readthedocs.io/en/stable/tutorial.html#filters for more information on picking filters.|
+|optional_metadata| Allows to pass in additional tags to distinguish added data. e.g {"project":"paris", "baseline":"Intem"}|
+|sort_files| Sort multiple files datewise|
