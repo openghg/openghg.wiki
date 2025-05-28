@@ -7,8 +7,7 @@ The standardised framework consists of different APIs for users to interact. Eac
 * Footprints - [`standardise_footprints`](https://github.com/openghg/openghg/wiki/Standardisation-API's#3-standardisation-of-footprints-data)
 * Flux - [`standardise_flux`](https://github.com/openghg/openghg/wiki/Standardisation-API's#3-standardisation-of-flux-data)
 * Eulerian - [`standardise_eulerian`](https://github.com/openghg/openghg/wiki/Standardisation-API's#3-standardisation-of-eulerian-data)
-* Flux Timeseries - `standardise_flux_timeseries`- Add link to page describing more about this api
-
+* Flux Timeseries - [`standardise_flux_timeseries`](https://github.com/openghg/openghg/wiki/Standardisation-API's#7-standardisation-of-flux-timeseries-data)
 We have a generalised standardised function, based on the `data_type,` it decides which class of above-listed data types to be invoked.
 To know more about these storage classes, please refer to ["link to store module"]
 
