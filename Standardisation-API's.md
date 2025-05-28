@@ -257,10 +257,10 @@ It handles eulerian modelled data. Currently works on internal openghg format
 
 ## 7. Standardisation of Flux/ timeseries data
 
+> **API_NAME** = `standardise_flux_timeseries`
 
-> **API_NAME** = `standardise_eulerian`
 ---
-This API is designed to handle the data with single dimension of time. Currently it supports 'CRF data files'. These data is published by the UK Government Inventories team to be submitted to [UNFCCC](https://unfccc.int/).
+This API is designed to handle the data with a single dimension of time. Currently, it supports 'CRF data files'. These data are published by the UK Government Inventories team to be submitted to [UNFCCC](https://unfccc.int/).
 ---
 
 ### Data Defining Arguments
@@ -273,6 +273,6 @@ This API is designed to handle the data with single dimension of time. Currently
 |region | Region/Country of the CRF data|
 |source_format | Type of data being input e.g.   openghg (internal format)|
 |period | Period of measurements. Only   needed if this can not be inferred from the time coords|
-|domain | If flux is related to pre-existing   domain (e.g. "EUROPE") with defined latitude-longitude bounds this   can be used to flag that. Otherwise, use `region` input to describe the name   of a region (e.g. "UK").|
+|domain | If flux is related to pre-existing   domain (e.g. "EUROPE") with defined latitude-longitude bounds this can be used to flag that. Otherwise, use `region` input to describe the name   of a region (e.g. "UK").|
 |database | Name of database source for this   input (if relevant)|
 |database_version | Name of database version (if   relevant)|
