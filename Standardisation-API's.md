@@ -258,16 +258,15 @@ It handles eulerian modelled data. Currently works on internal openghg format
 ## 7. Standardisation of Flux/ timeseries data
 
 > **API_NAME** = `standardise_flux_timeseries`
-
 ---
 This API is designed to handle the data with a single dimension of time. Currently, it supports 'CRF data files'. These data are published by the UK Government Inventories team to be submitted to [UNFCCC](https://unfccc.int/).
----
 
+---
 ### Data Defining Arguments
 
 | Argument Name       | Description |
 |---------------------|-------------|
-|filepath | Path   of flux time-series file|
+|filepath | Path of flux time-series file|
 |species | Species name|
 |source | Flux / Emissions source|
 |region | Region/Country of the CRF data|
@@ -276,3 +275,17 @@ This API is designed to handle the data with a single dimension of time. Current
 |domain | If flux is related to pre-existing   domain (e.g. "EUROPE") with defined latitude-longitude bounds this can be used to flag that. Otherwise, use `region` input to describe the name   of a region (e.g. "UK").|
 |database | Name of database source for this   input (if relevant)|
 |database_version | Name of database version (if   relevant)|
+
+
+### Data Treatment Arguments
+| Argument Name       | Description |
+|---------------------|-------------|
+| `if_exists`         | What to do if existing data is present:<br> - `"auto"`: checks for overlap<br>&nbsp;&nbsp;&nbsp;&nbsp;- Adds if no overlap<br>&nbsp;&nbsp;&nbsp;&nbsp;- Raises `DataOverlapError` if there is an overlap<br> - `"new"`: Only include new data<br> - `"combine"`: Merge new data into existing |
+| `save_current`      | Whether to save the current data form:<br> - `"auto"`: Depends on `if_exists`<br> - `"yes"` / `"y"`: Save current version as previous<br> - `"no"` / `"n"`: Allow current to be updated or deleted |
+| `overwrite`         | **Deprecated** – replaced by `if_exists="new"` |
+| `force`             | Force adding of data even if identical to stored data |
+| `compression`       | Enable compression in the store |
+| `compressor`        | Custom compressor to use (default is `Blosc(cname="zstd", clevel=5, shuffle=Blosc.SHUFFLE)`)<br>See [Zarr compressor docs](https://zarr.readthedocs.io/en/stable/api/codecs.html) |
+| `filters`           | Filters to apply on storage (default: none)<br>See [Zarr filters](https://zarr.readthedocs.io/en/stable/tutorial.html#filters) |
+| `chunks`            | Chunking schema for storage, e.g., `{"time": 100}`.<br>If `None`, OpenGHG sets it automatically.<br>To disable chunking, pass an empty dictionary.<br>See [chunking guide](https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking) |
+| `optional_metadata` | Additional tags to distinguish added data, e.g., `{"project": "Paris" }|
