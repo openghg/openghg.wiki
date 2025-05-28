@@ -14,6 +14,9 @@ To know more about these storage classes, please refer to ["link to store module
 
 # Transform
 
+The transform function is used to read the emissions/flux database directly and perform relevant transformations on the Edgar data to store it in the object store.
+We have these edgar known versions "v432", "v50", "v60", "v70", "v80".
+
 # Additional processes
 
 ## Determining time period
