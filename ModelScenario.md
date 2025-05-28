@@ -10,9 +10,31 @@ where $y_{mod}$ is the modelled measurements, $x$ are the inputs which contribut
 - Footprint data generally contains details for $H$ for related to both the emissions (domain) and boundary condition domains (curtains).
 - Emissions and Boundary conditions are components of $x$ which contribute to $y_{mod}$.
 
-# Aligning datasets
+# Collecting data
 
-The different datasets included in a ModelScenario object often need to be aligned to create the output parameters we want. To create $y_mod$, for instance, we need to start by making sure the `footprint` component is representative of the `obs` we want to compare this to. This can involve aligning the datasets and/or resampling the data to an appropriate frequency.
+A `ModelScenario` objects acts as a way to bring together associated data between the different data types. As described above these data types include:
+ - `surface`
+ - `column`
+ - `footprints`
+ - `flux`
+ - `boundary_conditions`
+
+Different combinations of these data types are needed to be able to produce the outputs we want. For instance, we would need `footprints` and `flux` data to be able to create a modelled mole fraction and `footprints` and `boundary_conditions` data t be able to produce a modelled baseline. We would often then want to align these to be directly comparable to `surface` or `column` data.
+
+When defining a `ModelScenario` object there are several ways to collect and attach data from the object stores:
+1. Pass appropriate keywords to `ModelScenario` when this is first created. This will then attempt to search using the appropriate keywords for each data type and attach the data found. Note: if there is any ambiguity for a data type this will not attach the data and will print a warning.
+2. Search the object store manually and pass these data object directly when creating a ModelScenario instance
+3. After initialisation, a `ModelScenario` can be populated using the `add_*` methods with appropriate keywords or direct data objects.
+
+See the [analyse module level documentation string](https://github.com/openghg/openghg/blob/devel/openghg/analyse/_scenario.py#L1) for more details on this including code snippets.
+
+# Creating modelled timeseries
+
+Once the necessary data types have been linked to a `ModelScenario` instance, model timeseries can be created using footprints with flux and boundary conditions data. This will create the modelled mole fraction and modelled baseline respectively. The main method to create these outputs is the `footprint_data_merge` method but it is also possible to create the two outputs individually.
+
+## Aligning datasets
+
+When creating modelled timeseries, one of the steps we need to take is to align the stored data across the different data types. To create $y_mod$, for instance, we need to start by making sure the `footprint` component is representative of the `obs` we want to compare this to. This can involve aligning the datasets and/or resampling the data to an appropriate frequency.
 
 How this is done on dependent on different factors:
  - `platform` of the data, as this makes a difference to the created footprints
@@ -41,6 +63,12 @@ Current workflow:
 
 *Update this to include code or diagram rather than image*
 
+# Plotting
+
 # Future plans
 
 Within an inversion system we will often run with data from multiple measurement inputs. For this we need to consider how we could create a super object which can contain and link multiple ModelScenario objects. Within `openghg_inversions` at the moment this is done using a dictionary syntax (akin to the original [acrg](https://github.com/ACRG-Bristol/acrg) repository set up) so a first step could be to mimic this setup before building on it.
+
+## Known interactions
+
+ - Within `openghg_inversions`, there is some possibility of duplication of some of the collection of data and the steps this undertakes. There is likely some useful functionality that could/should be incorporated back into `openghg`.
