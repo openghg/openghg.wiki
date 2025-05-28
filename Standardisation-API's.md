@@ -188,7 +188,42 @@ To process satellite footprints arguments like : `satellite`, `obs_region`, `sel
 |optional_metadata| Allows to pass in additional tags to distinguish added data. e.g {"project":"paris", "baseline":"Intem"}|
 |sort_files| Sort multiple files datewise|
 
-## 3. Standardisation of Eulerian data
+## 3. Standardisation of Flux Data
+
+> **API_NAME** = `standardise_flux`
+
+---
+This module is used to standardise locally stored flux files.
+This module handles the processing of "InTEM" emissions data files as well as files that are already in "OpenGHG" format.
+
+### Data Defining Arguments
+
+| Argument Name       | Description |
+|---------------------|-------------|
+|filepath| Path of flux/emissions file |
+|species| Species name|
+|source | Flux   / Emissions source|
+|domain | Flux / Emissions domain|
+|source_format | Data format, for example openghg,   intem|
+|date | Date as a string e.g."2012" or "201206" associated with emissions as a string.Only needed if this can not be inferred from the time coords |  
+|time_resolved | If this is a high-resolution file|
+|high_time_resolution | This argument is deprecated and will be replaced in future versions with time_resolved.|
+|period | Period of measurements, if not   passed this is inferred from the time coords|
+
+### Data Treatment Arguments
+| Argument Name       | Description |
+|---------------------|-------------|
+| `if_exists`         | What to do if existing data is present:<br> - `"auto"`: checks for overlap<br>&nbsp;&nbsp;&nbsp;&nbsp;- Adds if no overlap<br>&nbsp;&nbsp;&nbsp;&nbsp;- Raises `DataOverlapError` if there is an overlap<br> - `"new"`: Only include new data<br> - `"combine"`: Merge new data into existing |
+| `save_current`      | Whether to save the current data form:<br> - `"auto"`: Depends on `if_exists`<br> - `"yes"` / `"y"`: Save current version as previous<br> - `"no"` / `"n"`: Allow current to be updated or deleted |
+| `overwrite`         | **Deprecated** – replaced by `if_exists="new"` |
+| `force`             | Force adding of data even if identical to stored data |
+| `compression`       | Enable compression in the store |
+| `compressor`        | Custom compressor to use (default is `Blosc(cname="zstd", clevel=5, shuffle=Blosc.SHUFFLE)`)<br>See [Zarr compressor docs](https://zarr.readthedocs.io/en/stable/api/codecs.html) |
+| `filters`           | Filters to apply on storage (default: none)<br>See [Zarr filters](https://zarr.readthedocs.io/en/stable/tutorial.html#filters) |
+| `chunks`            | Chunking schema for storage, e.g., `{"time": 100}`.<br>If `None`, OpenGHG sets it automatically.<br>To disable chunking, pass an empty dictionary.<br>See [chunking guide](https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking) |
+| `optional_metadata` | Additional tags to distinguish added data, e.g., `{"project": "Paris" }|
+
+## 4. Standardisation of Eulerian data
 
 > **API_NAME** = `standardise_eulerian`
 ---
