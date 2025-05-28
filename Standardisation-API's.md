@@ -254,3 +254,23 @@ It handles eulerian modelled data. Currently works on internal openghg format
 | `filters`           | Filters to apply on storage (default: none)<br>See [Zarr filters](https://zarr.readthedocs.io/en/stable/tutorial.html#filters) |
 | `chunks`            | Chunking schema for storage, e.g., `{"time": 100}`.<br>If `None`, OpenGHG sets it automatically.<br>To disable chunking, pass an empty dictionary.<br>See [chunking guide](https://docs.openghg.org/tutorials/local/Adding_data/Adding_ancillary_data.html#chunking) |
 | `optional_metadata` | Additional tags to distinguish added data, e.g., `{"project": "Paris" }|
+
+## 5. Standardisation of Flux/ timeseries data
+
+> **API_NAME** = `standardise_flux_timeseries`
+---
+This API is designed to handle the data with single dimension of time. Currently it supports 'CRF data files'. These data is published by the UK Government Inventories team to be submitted to [UNFCCC](https://unfccc.int/).
+---
+### Data Defining Arguments
+
+| Argument Name       | Description |
+|---------------------|-------------|
+|filepath | Path   of flux time-series file|
+|species | Species name|
+|source | Flux / Emissions source|
+|region | Region/Country of the CRF data|
+|source_format | Type of data being input e.g.   openghg (internal format)|
+|period | Period of measurements. Only   needed if this can not be inferred from the time coords|
+|domain | If flux is related to pre-existing   domain (e.g. "EUROPE") with defined latitude-longitude bounds this   can be used to flag that. Otherwise, use `region` input to describe the name   of a region (e.g. "UK").|
+|database | Name of database source for this   input (if relevant)|
+|database_version | Name of database version (if   relevant)|
