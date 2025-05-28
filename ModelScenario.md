@@ -6,7 +6,7 @@ $y_{mod}=Hx$
 
 where $y_{mod}$ is the modelled measurements, $x$ are the inputs which contribute to this measurement such as emissions and boundary conditions and $H$ is the sensitivity matrix which relates $x$ and $y_{mod}$.
 
-- Measurement data is what we wish to compare $y_mod$ to and so we want time points which map to this.
+- Measurement data is what we wish to compare $y_{mod}$ to and so we want time points which map to this.
 - Footprint data generally contains details for $H$ for related to both the emissions (domain) and boundary condition domains (curtains).
 - Emissions and Boundary conditions are components of $x$ which contribute to $y_{mod}$.
 
@@ -34,7 +34,7 @@ Once the necessary data types have been linked to a `ModelScenario` instance, mo
 
 ## Aligning datasets
 
-When creating modelled timeseries, one of the steps we need to take is to align the stored data across the different data types. To create $y_mod$, for instance, we need to start by making sure the `footprint` component is representative of the `obs` we want to compare this to. This can involve aligning the datasets and/or resampling the data to an appropriate frequency.
+When creating modelled timeseries, one of the steps we need to take is to align the stored data across the different data types. To create $y_{mod}$, for instance, we need to start by making sure the `footprint` component is representative of the `obs` we want to compare this to. This can involve aligning the datasets and/or resampling the data to an appropriate frequency.
 
 How this is done on dependent on different factors:
  - `platform` of the data, as this makes a difference to the created footprints
