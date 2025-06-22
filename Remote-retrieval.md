@@ -47,5 +47,24 @@ Successfully parsed datasets are stored in the object store using:
 
 ## ICOS Remote Retrieval
 
+This module retrieves atmospheric measurement data from the ICOS Carbon Portal, performs standardisation and validation, and stores or returns the data in a standardised ObsData format. If data is already available in the object store, it is retrieved from there; otherwise, it is fetched from the ICOS portal and stored.
+
+### Key Functionalities
+
+- Retrieve ICOS atmospheric measurement data using `retrieve_atmospheric`.
+- If data exists locally and retrieval is not forced, return cached results.
+- If not, fetch remote data using `_retrieve_remote`, process it, and store it.
+- Handles species, site, inlet, sampling height, date range, and dataset source.
+- Manages metadata alignment and updates based on source or predefined values.
+
+### Limitations
+- Limited to ICOS data with data level 1 or 2.
+- Requires a valid internet connection to fetch data from the ICOS Carbon Portal.
+- Depends on the ICOS API structure and metadata formatting.
+- Handles only species defined or defaulted (`CO`, `CO2`, `CH4`).
+- Relies on the correct formatting of inlet/sampling height data.
+- Assumes structure of incoming metadata from `icoscp` is consistent.
+- `ObsSurface` and `ObsData` compatibility and format expectations must be met.
+
 
 
