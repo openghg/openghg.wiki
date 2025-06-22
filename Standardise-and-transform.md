@@ -18,21 +18,108 @@ To know more about these storage classes, please refer to ["link to store module
 The transform function is used to read the emissions/flux database directly and perform relevant transformations on the Edgar data to store it in the object store.
 We have these edgar known versions "v432", "v50", "v60", "v70", "v80".
 
-# Additional processes
+The `transform_data` method serves as the high-level entry point to initiate data transformation and ingestion for emissions and flux databases, including EDGAR. This function determines the appropriate parser dynamically based on the `database` argument, making it highly modular and extensible for different data sources.
 
-## Determining time period
+For the EDGAR database, this means `transform_data` will internally resolve to `parse_edgar`, which is located in the `openghg.transform.flux` module. The `load_transform_parser` function is used to dynamically import the correct parser based on the `source_format` and `data_type`, here `"edgar"` and `"flux"` respectively.
 
-Submodules: `openghg.store._infer_time.py`
+This architecture ensures that:
 
-At the moment, there are distinct metadata values to describe the associated time periods for each point for observation data and other data types. These are `sampling_period` (for observation data) and `time_period` (other time-based data types).
+- The EDGAR parser is always reached through a standardized mechanism.
+- Any required inputs (such as `datapath`, `species`, `year`, etc.) are automatically filtered and passed to the parser.
+- The transformed output is validated against expected Flux structure using `Flux.validate_data`.
+- The metadata is updated with optional information if provided.
+- The final structured dataset is committed using `assign_data`, which handles versioning, compression, and filtering options.
 
-The `sampling_period` value should be described within input observation data, supplied by the user or is sometimes estimated. This is the literal time the air was sampled in order to determine the measurement concentration.
+Overall, `transform_data` provides a centralized, version-aware, and extensible mechanism to invoke specific database parsers like EDGAR while handling the complexities of input validation, metadata management, and storage.
 
-The `time_period` value describes the time period that the other data types represent e.g. footprints can be two-hourly or hourly, flux could be monthly or yearly etc. We would often (though not always) expect that this data is on a regular frequency (`continuous`) meaning this can be inferred from the time points within the data.
 
-*Add descriptor for this workflow*
+# EDGAR Flux File Parser
 
-### Known issues/questions
+## Overview
+The EDGAR Flux File Parser is part of the `openghg.transform.flux` module in OpenGHG. It is accessed via the `parse_edgar` function and is responsible for reading, interpreting, and standardizing flux data from EDGAR (Emission Database for Global Atmospheric Research) NetCDF files. These files contain annual emissions data across various sectors and resolutions, with important metadata encoded in the filenames.
 
- - For `time_period` we should allow this to be stored in the metadata as "varies" when this is appropriate and should aim to not add a default numerical value for this as this may be confusing later on if it's not clear where this originated.
+The parser supports both `.nc` and `.zip` input files, performs unit conversion to `mol/m²/s`, and can optionally regrid the data to match a modeling domain. This ensures consistent formatting and metadata, enabling seamless use within the OpenGHG system.
+
+---
+
+## Features
+
+- Parses `.nc` (NetCDF) EDGAR files, including from within `.zip` archives
+- Extracts metadata such as:
+  - **Species**
+  - **Version**
+  - **Year** (required)
+  - **Sector**
+  - **Resolution**
+- Supports annual total and sectoral emissions
+- Converts flux units from `kg/m²/s` to `mol/m²/s`
+- Optional regridding using area-conservative interpolation
+- Automatically infers coordinate names and handles longitude conversion
+- Produces xarray `Dataset` with attributes and standardized metadata
+
+---
+
+### `parse_edgar(datapath, date, species=None, domain=None, ...)`
+Main function for parsing EDGAR flux files. Returns a structured dictionary:
+```python
+{
+  "<species>_<source>_<domain>_<year>": {
+    "data": <xarray.Dataset>,
+    "metadata": <dict>,
+    "attributes": <dict>
+  }
+}
+```
+---
+
+## Supporting Functions
+- assemble_edgar_metadata(filepath, species=None, version=None): Parses filenames and extracts structured metadata.
+- convert_internal_longitude(ds): Ensures longitudes are in 0–360° format.
+- regrid_uniform_cc(...): Applies conservative regridding to match a domain grid.
+- get_molar_mass(species): Converts units using molar mass.
+
+---
+## Filename Format
+The parser supports filenames of the form:
+- v6.0_CH4_2015_TOTALS.0.1x0.1.nc
+- v6.0_CO2_2020_AGR.1x1.nc
+- v7.0_N2O_2018_ENE.1x1.nc
+
+It expects the following fields to be encoded in the filename:
+- Version (e.g. v6.0, v7.0)
+- Species (e.g. CH4, CO2, N2O)
+- Year (e.g. 2015)
+- Sector or TOTALS
+- Resolution (e.g. 0.1x0.1, 1x1)
+
+Monthly emissions files (e.g. v6.0_CH4_2015_1_ENE.0.1x0.1.nc) are currently unsupported.
+
+---
+
+## Unit Conversion
+EDGAR flux values are originally in `kg/m²/s`. The parser converts these to `mol/m²/s` using molar mass values for each species. This ensures emissions are represented in chemically relevant units suitable for atmospheric modeling.
+
+---
+
+## Regridding (Optional)
+When `regrid=True`, the parser applies conservative regridding using `regrid_uniform_cc` to align the emissions dataset with a standard domain grid. This is useful when comparing inventories or modeling across specific geographic regions (e.g., Europe, UK, global).
+## 
+---
+## Metadata and Output
+Each dataset returned includes structured metadata and global attributes for traceability:
+- species, source, version, year, sector, resolution, domain
+- start_date, end_date (always annual)
+- Bounding box: lat_min, lat_max, lon_min, lon_max
+- data_type = flux
+- processed timestamp
+- author = openghg
+
+These attributes are accessible via `ds.attrs` and are also included in the `metadata` return dictionary.
+
+---
+## Known Limitations
+- Monthly files are not yet supported.
+- Parsing depends on strict filename patterns.
+- Only EDGAR versions v432, v50, v60, v70, and v80 are tested.
+- Files lacking a recognizable year will be skipped.
 
