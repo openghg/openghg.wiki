@@ -6,7 +6,7 @@ For instance the file `MHD-10magl_NAME_UKV_EUROPE_inert_201204.nc` encodes the m
 Storing the metadata as a dictionary makes it easier to search by a subset of the fields, and provides more context
 for the information by making the "encoding" explicit; this is important for storing data from disparate sources.
 
-A second motivation is to combine data along the time dimension. The file above has data for April 2012, and this
+A second motivation is to combine data along the time dimension. If new data became available for e.g. April 2012, this
 should be stored along with related data from different times. We refer to such a collection of data as a *datasource*. 
 
 # What does the object store do?
