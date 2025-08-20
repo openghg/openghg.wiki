@@ -19,7 +19,7 @@ A `ModelScenario` objects acts as a way to bring together associated data betwee
  - `flux`
  - `boundary_conditions`
 
-Different combinations of these data types are needed to be able to produce the outputs we want. For instance, we would need `footprints` and `flux` data to be able to create a modelled mole fraction and `footprints` and `boundary_conditions` data t be able to produce a modelled baseline. We would often then want to align these to be directly comparable to `surface` or `column` data.
+Different combinations of these data types are needed to be able to produce the outputs we want. For instance, we would need `footprints` and `flux` data to be able to create a modelled mole fraction and `footprints` and `boundary_conditions` data to be able to produce a modelled baseline. We would often then want to align these to be directly comparable to `surface` or `column` data.
 
 When defining a `ModelScenario` object there are several ways to collect and attach data from the object stores:
 1. Pass appropriate keywords to `ModelScenario` when this is first created. This will then attempt to search using the appropriate keywords for each data type and attach the data found. Note: if there is any ambiguity for a data type this will not attach the data and will print a warning.
