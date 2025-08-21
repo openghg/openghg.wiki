@@ -63,6 +63,36 @@ This module retrieves atmospheric measurement data from the ICOS Carbon Portal, 
 
 ## Details on `_retrieve_remote`
 
+This function is called by `retrieve_atmospheric` if the data is not found locally or if retrieval is "forced".
+The code for this function is [here](https://github.com/openghg/openghg/blob/4a0b7b43a5880ccd1d4536431c7c279340a0b3d3/openghg/retrieve/icos/_retrieve.py#L139).
+
+### Parameters
+
+site (str): Site code, e.g. "TAC"
+data_level (int): ICOS data level (1, 2), 1 is for "near real time" data, and 2 is for quality checked data
+species (str or list, optional): Species name, defaults to `["CO", "CO2", "CH4"]`, always converted to list.
+inlet (str, optional): Height of the inlet for sampling in metres.
+sampling_height: Alias for inlet
+dataset_source (str, optional): Dataset source name, for example ICOS, InGOS, European ObsPack. Specify "ICOS Combined" here in order to retrieve the combined timeseries including all Obspack and ICOS
+            data (e.g. https://doi.org/10.18160/0HYS-FF7X)
+update_mismatch: This determines how mismatches between the "metadata" derived from stored data and "attributes" derived from ICOS Header are handled.
+   
+### Logic
+
+1. get station info from `icoscp`, get data, and filter by data level (to get `data_pids`, which is a pandas `DataFrame`)
+2. filter data PIDs:
+   * the search strings/regexs depend on species and `dataset_source`
+   * most of the searching is done on the `specLabel` column
+   * filter the sampling height column by `inlet`, if provided
+3. get dobj (ICOS data object) URLs
+4. retrieve the data and metadata; for each dobj URL (`dobj`):
+   * check that `dobj_dataset_source` is the same as the input `dataset_source`
+   * get dataframe via `dobj.get()` and `dobj_info` via `dobj.meta`
+   * try to get the species from the "specific info" table
+   * ...a lot of metadata extraction
+   * format data: rename columns, filter by flag, drop NaN, sort and set time as index, convert `pd.DataFrame` to `xr.Dataset`
+5. the rest of the steps are similar to other obs. parsers
+
 ## Limitations
 - Limited to ICOS data with data level 1 or 2.
 - Requires a valid internet connection to fetch data from the ICOS Carbon Portal.
