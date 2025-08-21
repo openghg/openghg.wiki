@@ -67,12 +67,9 @@ This module retrieves atmospheric measurement data from the ICOS Carbon Portal, 
 - Assumes structure of incoming metadata from `icoscp` is consistent.
 - `ObsSurface` and `ObsData` compatibility and format expectations must be met.
 
----
 
-MET Remote Retrival
+## MET Remote Retrieval
 
----
-
-Not Implemented
+Not Implemented. This will store meteorological fields, which are needed for creating footprints.
 
 
