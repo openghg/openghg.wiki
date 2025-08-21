@@ -3,7 +3,7 @@ This module provides functionality to retrieve atmospheric surface observation d
 
 ## Key Functions
 
-### retrieve_surface
+### `retrieve_surface`
 A user-friendly entry point to retrieve surface data by:
 - Site code (e.g., "BSD")
 - Species name (e.g., "ch4")
@@ -13,14 +13,14 @@ A user-friendly entry point to retrieve surface data by:
 Automatically determines whether to pull from local object store or download new data.
 See [the docs](https://docs.openghg.org/api/devapi_retrieve.html#ceda) for more details.
 
-### retrieve
+### `retrieve`
 Handles the actual logic for:
 - Searching for cached data in the object store
 - Downloading NetCDF data from CEDA URL if needed
 - Parsing metadata and constructing appropriate attributes
 - Storing new datasets into an OpenGHG object store
 
-Returns an ObsData object or None.
+Returns an `ObsData` object or None.
 
 #### Parameters
 - site: (str, optional) Site code like "MHD"
