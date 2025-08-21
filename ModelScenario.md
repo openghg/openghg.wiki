@@ -86,7 +86,7 @@ Often called inside [calc_modelled_obs](https://github.com/openghg/openghg/blob/
 
 It is also possible to work with multiple flux sources, [calc_modelled_obs](https://github.com/openghg/openghg/blob/4a0b7b43a5880ccd1d4536431c7c279340a0b3d3/openghg/analyse/_scenario.py#L1031C9-L1031C26) will also solve for multiple flux sources by calling [combine_flux_sources](https://github.com/openghg/openghg/blob/devel/openghg/analyse/_scenario.py#L1162)
 
-Additionally, calc_modelled_obs](https://github.com/openghg/openghg/blob/4a0b7b43a5880ccd1d4536431c7c279340a0b3d3/openghg/analyse/_scenario.py#L1031C9-L1031C26) can be directly called upon the model scenario instance.
+Additionally, [calc_modelled_obs](https://github.com/openghg/openghg/blob/4a0b7b43a5880ccd1d4536431c7c279340a0b3d3/openghg/analyse/_scenario.py#L1031C9-L1031C26) can be directly called upon the model scenario instance.
 
 **_Mention/Create a section about data caching_**
 
