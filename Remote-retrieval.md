@@ -68,14 +68,14 @@ The code for this function is [here](https://github.com/openghg/openghg/blob/4a0
 
 ### Parameters
 
-site (str): Site code, e.g. "TAC"
-data_level (int): ICOS data level (1, 2), 1 is for "near real time" data, and 2 is for quality checked data
-species (str or list, optional): Species name, defaults to `["CO", "CO2", "CH4"]`, always converted to list.
-inlet (str, optional): Height of the inlet for sampling in metres.
-sampling_height: Alias for inlet
-dataset_source (str, optional): Dataset source name, for example ICOS, InGOS, European ObsPack. Specify "ICOS Combined" here in order to retrieve the combined timeseries including all Obspack and ICOS
+- site (str): Site code, e.g. "TAC"
+- data_level (int): ICOS data level (1, 2), 1 is for "near real time" data, and 2 is for quality checked data
+- species (str or list, optional): Species name, defaults to `["CO", "CO2", "CH4"]`, always converted to list.
+- inlet (str, optional): Height of the inlet for sampling in metres.
+- sampling_height: Alias for inlet
+- dataset_source (str, optional): Dataset source name, for example ICOS, InGOS, European ObsPack. Specify "ICOS Combined" here in order to retrieve the combined timeseries including all Obspack and ICOS
             data (e.g. https://doi.org/10.18160/0HYS-FF7X)
-update_mismatch: This determines how mismatches between the "metadata" derived from stored data and "attributes" derived from ICOS Header are handled.
+- update_mismatch: This determines how mismatches between the "metadata" derived from stored data and "attributes" derived from ICOS Header are handled.
    
 ### Logic
 
