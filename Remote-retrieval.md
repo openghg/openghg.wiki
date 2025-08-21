@@ -34,11 +34,13 @@ Returns an ObsData object or None.
 #### Expected File Type
 Currently supports only NetCDF files (.nc) from the CEDA archive.
 
-Metadata: If necessary, metadata such as site or inlet is missing, the function attempts to:
+#### Metadata
+If necessary, metadata such as site or inlet is missing, the function attempts to:
 - Infer site from station long name
 - Use additional_metadata to fill in missing fields
 
-Object Store Integration: Successfully parsed datasets are stored in the object store using:
+#### Object Store Integration
+Successfully parsed datasets are stored in the object store using:
 - ObsSurface handler
 - get_writable_bucket() for storage configuration
 
