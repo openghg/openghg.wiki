@@ -105,8 +105,8 @@ update_mismatch: This determines how mismatches between the "metadata" derived f
 ## Future plans
 
 - The ICOS Python API has been updated, and perhaps we should switch to using that API.
-- It would be useful to implement automatic authentication based on a config file (partial attempt: #1139).
-- Refactor to break up long `_retrieve_remote` function (partial attempt: #1061).
+- It would be useful to implement automatic authentication based on a config file (partial attempt: [#1139](https://github.com/openghg/openghg/pull/1139)).
+- Refactor to break up long `_retrieve_remote` function (partial attempt: [#1061](https://github.com/openghg/openghg/pull/1061)).
 ---
 
 # MET Remote Retrieval
