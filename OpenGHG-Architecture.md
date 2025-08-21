@@ -45,7 +45,7 @@ Additional data types (not implemented):
 
 Each data type is built around a specific class (typically the same as the data_type name in CamelCase) which is a subclass of BaseStore.
 
-For more details see: **Add more details in a store wiki section**
+For more details see: [Data types and store framework section](https://github.com/openghg/openghg/wiki/Data-types-and-store-framework)
 
 ### Metadata
 
