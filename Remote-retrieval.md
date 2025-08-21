@@ -61,6 +61,8 @@ This module retrieves atmospheric measurement data from the ICOS Carbon Portal, 
 - Handles species, site, inlet, sampling height, date range, and dataset source.
 - Manages metadata alignment and updates based on source or predefined values.
 
+## Details on `_retrieve_remote`
+
 ## Limitations
 - Limited to ICOS data with data level 1 or 2.
 - Requires a valid internet connection to fetch data from the ICOS Carbon Portal.
