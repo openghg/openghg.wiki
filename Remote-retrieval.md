@@ -22,7 +22,7 @@ Handles the actual logic for:
 
 Returns an ObsData object or None.
 
-Parameters:
+#### Parameters
 - site: (str, optional) Site code like "MHD"
 - species: (str, optional) Target species, e.g., "co2"
 - inlet: (str, optional) Inlet height like "10m"
@@ -31,7 +31,8 @@ Parameters:
 - additional_metadata: (dict) Supplementary metadata such as site/inlet
 - store: (str, optional) Name of the object store to use
 
-Expected File Type: Currently supports only NetCDF files (.nc) from the CEDA archive.
+#### Expected File Type
+Currently supports only NetCDF files (.nc) from the CEDA archive.
 
 Metadata: If necessary, metadata such as site or inlet is missing, the function attempts to:
 - Infer site from station long name
