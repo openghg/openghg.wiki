@@ -5,6 +5,7 @@ OpenGHG
     - [Meta store](Meta-store)
   - [Metadata](https://github.com/openghg/openghg/wiki/Metadata)
     - [Metadata workflow](architecture-metadata)
+  - [Data types and store framework](Data-types-and-store-framework)
   - [Standardise and transform](Standardise-and-transform)
   - [Remote retrieval](Remote-retrieval)
   - [Populate](Populate)
