@@ -78,3 +78,23 @@ Within an inversion system we will often run with data from multiple measurement
 ## Known interactions
 
  - Within `openghg_inversions`, there is some possibility of duplication of some of the collection of data and the steps this undertakes. There is likely some useful functionality that could/should be incorporated back into `openghg`.
+
+```mermaid
+flowchart TD
+    A[ModelScenario] -->|Want to align obs and footprints| B(calls _align_obs_footprints)
+    B --> C{Check platform for data}
+    C -->|Satellite| D[No resampling]
+    C -->|Flask-irregular| E[Align but no resampling]
+    C -->|Site-regular| F[Align and resample based on resample_to input]
+    F -->|obs| G[Extract observation sampling period] 
+    G -->|attributes| H[Use averaged_period, sampling_period or sampling_period_estimate] 
+    G -->|no attributes| I[Infer sampling period from data frequency] 
+    F -->|footprint| J[Infer footprint period from data frequency] 
+    F -->|coarsest| K[Examine periods] 
+    K -->|obs period > footprint period| G[Extract observation sampling period]
+    K -->|obs period < footprint period| J[Infer footprint period from data frequency]
+    H -->| | L[Align and resample obs and footprint to regular frequency]
+    I -->| | L[Align and resample obs and footprint to regular frequency]
+    J -->| | L[Align and resample obs and footprint to regular frequency]
+    F -->|direct frequency| L[Align and resample obs and footprint to regular frequency]
+```
