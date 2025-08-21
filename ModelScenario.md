@@ -63,22 +63,6 @@ If these attributes are (a) not found, (b) have values indicating they are not s
 **_Mention/Create a section about data caching_**
 
 Current workflow: 
-![image](https://github.com/user-attachments/assets/614dc9c0-1b08-4066-ac5a-eff2ee055cf1)
-
-*Update this to include code or diagram rather than image*
-
-# Plotting
-
-* Plot timeseries
-* Plot Comparision
-# Future plans
-
-Within an inversion system we will often run with data from multiple measurement inputs. For this we need to consider how we could create a super object which can contain and link multiple ModelScenario objects. Within `openghg_inversions` at the moment this is done using a dictionary syntax (akin to the original [acrg](https://github.com/ACRG-Bristol/acrg) repository set up) so a first step could be to mimic this setup before building on it.
-
-## Known interactions
-
- - Within `openghg_inversions`, there is some possibility of duplication of some of the collection of data and the steps this undertakes. There is likely some useful functionality that could/should be incorporated back into `openghg`.
-
 ```mermaid
 flowchart TD
     A[ModelScenario] -->|Want to align obs and footprints| B(calls _align_obs_footprints)
@@ -98,3 +82,15 @@ flowchart TD
     J -->| | L[Align and resample obs and footprint to regular frequency]
     F -->|direct frequency| L[Align and resample obs and footprint to regular frequency]
 ```
+# Plotting
+
+* Plot timeseries
+* Plot Comparision
+# Future plans
+
+Within an inversion system we will often run with data from multiple measurement inputs. For this we need to consider how we could create a super object which can contain and link multiple ModelScenario objects. Within `openghg_inversions` at the moment this is done using a dictionary syntax (akin to the original [acrg](https://github.com/ACRG-Bristol/acrg) repository set up) so a first step could be to mimic this setup before building on it.
+
+## Known interactions
+
+ - Within `openghg_inversions`, there is some possibility of duplication of some of the collection of data and the steps this undertakes. There is likely some useful functionality that could/should be incorporated back into `openghg`.
+
