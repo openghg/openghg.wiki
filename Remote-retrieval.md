@@ -102,6 +102,11 @@ update_mismatch: This determines how mismatches between the "metadata" derived f
 - Assumes structure of incoming metadata from `icoscp` is consistent.
 - `ObsSurface` and `ObsData` compatibility and format expectations must be met.
 
+## Future plans
+
+- The ICOS Python API has been updated, and perhaps we should switch to using that API.
+- It would be useful to implement automatic authentication based on a config file (partial attempt: #1139).
+- Refactor to break up long `_retrieve_remote` function (partial attempt: #1061).
 ---
 
 # MET Remote Retrieval
