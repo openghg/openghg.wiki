@@ -36,6 +36,8 @@ Once the necessary data types have been linked to a `ModelScenario` instance, mo
 
 When creating modelled timeseries, one of the steps we need to take is to align the stored data across the different data types. To create $y_{mod}$, for instance, we need to start by making sure the `footprint` component is representative of the `obs` we want to compare this to. This can involve aligning the datasets and/or resampling the data to an appropriate frequency.
 
+**_Mention the responsible function names as mentioned in the above section._**
+
 How this is done on dependent on different factors:
  - `platform` of the data, as this makes a difference to the created footprints
  - `resample_to` input
@@ -58,6 +60,8 @@ To determine the period represented by each observation time point, the attribut
 
 If these attributes are (a) not found, (b) have values indicating they are not set, this will attempt to infer the sampling period from the data frequency.
 
+**_Mention/Create a section about data caching_**
+
 Current workflow: 
 ![image](https://github.com/user-attachments/assets/614dc9c0-1b08-4066-ac5a-eff2ee055cf1)
 
@@ -65,6 +69,8 @@ Current workflow:
 
 # Plotting
 
+* Plot timeseries
+* Plot Comparision
 # Future plans
 
 Within an inversion system we will often run with data from multiple measurement inputs. For this we need to consider how we could create a super object which can contain and link multiple ModelScenario objects. Within `openghg_inversions` at the moment this is done using a dictionary syntax (akin to the original [acrg](https://github.com/ACRG-Bristol/acrg) repository set up) so a first step could be to mimic this setup before building on it.
