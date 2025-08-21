@@ -1,4 +1,4 @@
-## CEDA Remote Retrieval
+# CEDA Remote Retrieval
 This module provides functionality to retrieve atmospheric surface observation data from the CEDA (Centre for Environmental Data Analysis) archive, either from a local cache or directly from remote CEDA URLs. It integrates with the OpenGHG data system to store and manage retrieved datasets.
 
 ## Key Functions
@@ -22,7 +22,7 @@ Handles the actual logic for:
 
 Returns an ObsData object or None.
 
-### Parameters
+Parameters:
 - site: (str, optional) Site code like "MHD"
 - species: (str, optional) Target species, e.g., "co2"
 - inlet: (str, optional) Inlet height like "10m"
@@ -31,26 +31,23 @@ Returns an ObsData object or None.
 - additional_metadata: (dict) Supplementary metadata such as site/inlet
 - store: (str, optional) Name of the object store to use
 
-### Expected File Type
-Currently supports only NetCDF files (.nc) from the CEDA archive.
+Expected File Type: Currently supports only NetCDF files (.nc) from the CEDA archive.
 
-### Metadata
-If necessary, metadata such as site or inlet is missing, the function attempts to:
+Metadata: If necessary, metadata such as site or inlet is missing, the function attempts to:
 - Infer site from station long name
 - Use additional_metadata to fill in missing fields
 
-### Object Store Integration
-Successfully parsed datasets are stored in the object store using:
+Object Store Integration: Successfully parsed datasets are stored in the object store using:
 - ObsSurface handler
 - get_writable_bucket() for storage configuration
 
 ---
 
-## ICOS Remote Retrieval
+# ICOS Remote Retrieval
 
 This module retrieves atmospheric measurement data from the ICOS Carbon Portal, performs standardisation and validation, and stores or returns the data in a standardised ObsData format. If data is already available in the object store, it is retrieved from there; otherwise, it is fetched from the ICOS portal and stored.
 
-### Key Functionalities
+## Key Functionalities
 
 - Retrieve ICOS atmospheric measurement data using `retrieve_atmospheric` (see [the docs](https://docs.openghg.org/api/devapi_retrieve.html#icos)).
 - If data exists locally and retrieval is not forced, return cached results.
@@ -58,7 +55,7 @@ This module retrieves atmospheric measurement data from the ICOS Carbon Portal, 
 - Handles species, site, inlet, sampling height, date range, and dataset source.
 - Manages metadata alignment and updates based on source or predefined values.
 
-### Limitations
+## Limitations
 - Limited to ICOS data with data level 1 or 2.
 - Requires a valid internet connection to fetch data from the ICOS Carbon Portal.
 - Depends on the ICOS API structure and metadata formatting.
@@ -69,7 +66,7 @@ This module retrieves atmospheric measurement data from the ICOS Carbon Portal, 
 
 ---
 
-## MET Remote Retrieval
+# MET Remote Retrieval
 
 Not Implemented. This will store meteorological fields, which are needed for creating footprints.
 
