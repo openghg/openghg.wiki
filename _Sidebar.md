@@ -1,6 +1,7 @@
 OpenGHG
 - [Architecture](OpenGHG-Architecture)
   - [Submodule dependencies](dependencies)
+  - [Object store](Object-store)
   - [Metadata](https://github.com/openghg/openghg/wiki/Metadata)
     - [Metadata workflow](architecture-metadata)
   - [Standardise and transform](Standardise-and-transform)
@@ -10,7 +11,6 @@ OpenGHG
   - [Formatting](Formatting)
   - [Data lookup configuration](Data-lookup-config)
   - [Meta store](Meta-store)
-  - [Object store](Object-store)
   - [Retrieving data](Retrieving-data)
   - [ModelScenario](ModelScenario)
   - [Logging](Logging)
