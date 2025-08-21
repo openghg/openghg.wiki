@@ -30,6 +30,5 @@ OpenGHG
   - [Measurement Uncertainties](Measurement-uncertainties)
   - [Updated Standardisation framework](https://github.com/openghg/openghg/wiki/Updated-Standardisation-Framework)
 - [User guide](User-guide)
-- [Workflow ideas](Workflow-ideas)
 - [Programming concepts](Programming-concepts)
 - [Meeting notes](Architecture-meeting)
