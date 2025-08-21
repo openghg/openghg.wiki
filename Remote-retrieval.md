@@ -11,6 +11,7 @@ A user-friendly entry point to retrieve surface data by:
 - Remote URL to a CEDA dataset
 
 Automatically determines whether to pull from local object store or download new data.
+See [the docs](https://docs.openghg.org/api/devapi_retrieve.html#ceda) for more details.
 
 ### retrieve
 Handles the actual logic for:
@@ -51,7 +52,7 @@ This module retrieves atmospheric measurement data from the ICOS Carbon Portal, 
 
 ### Key Functionalities
 
-- Retrieve ICOS atmospheric measurement data using `retrieve_atmospheric`.
+- Retrieve ICOS atmospheric measurement data using `retrieve_atmospheric` (see [the docs](https://docs.openghg.org/api/devapi_retrieve.html#icos)).
 - If data exists locally and retrieval is not forced, return cached results.
 - If not, fetch remote data using `_retrieve_remote`, process it, and store it.
 - Handles species, site, inlet, sampling height, date range, and dataset source.
