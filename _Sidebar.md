@@ -7,6 +7,7 @@ OpenGHG
     - [Metadata workflow](architecture-metadata)
   - [Data types and store framework](Data-types-and-store-framework)
   - [Standardise and transform](Standardise-and-transform)
+    - [Standardise API](Standardisation-API's)
   - [Remote retrieval](Remote-retrieval)
   - [Populate](Populate)
   - [Internal format](Internal-format)
