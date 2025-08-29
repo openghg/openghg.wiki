@@ -23,6 +23,11 @@ For each data type there are a list of known source formats recognised by opengh
 
 ***Parse functions and how these are created and used***
 
+***Attribute requirements and checking***
+
+ - `attributes_required_keys` and how these are used.
+
+
 # Transform
 
 The transform framework works in a similar way to the standardise framework but this allows inputs from users to inform the data created in the object store. Using the standardise framework will always produce the same processed datasources (user inputs are used for categorisation only) but the transform framework can create many different objects in an object store depending on the user inputs.
