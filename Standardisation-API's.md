@@ -17,6 +17,7 @@ The input keys accepted to the standardise surface API can be categorised as:
 | Argument Name       | Description |
 |---------------------|-------------|
 | `filepath`          | Filepath(s) list of filepaths |
+| `dataset`           | Pass in-memory xr.Dataset for source_formats = ['agage', 'openghg', 'co2_games'] |
 | `source_format`     | Data format, e.g., `"CRDS"`, `"GCWERKS"` |
 | `site`              | Site code/name |
 | `network`           | Network name |
