@@ -20,6 +20,7 @@ OpenGHG
 - [Use cases](https://github.com/openghg/openghg/wiki/Use-cases)
   - [ModelScenario](UseCases-ModelScenario)
 - [Topics](Topics)
+  - [Human-readable file storage](Human-friendly-storage)
   - [Surface parse functions](Surface-parse-functions)
   - [Standardisation of Inversion Outputs](Standardisation-of-Inversion-Outputs)
   - [Search](Search)
