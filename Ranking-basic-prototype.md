@@ -581,7 +581,7 @@ bsd,,100m,GCMD,,instrument,31/07/2021,01/03/2022
 bsd,,10m,,,inlet,03/02/2018,08/04/2019
 ```
 
-How do we turn this input / storage into the appropriate `ranks` input for the `combine_ranks` function? Seems like the "rank_on" ("different" in org tutorial docs) value needs to be used to create the appropriate set of conditions for this? Need to consider.
+How do we turn this input / storage into the appropriate `ranks` input for the `combine_ranks` function? Seems like the "rank_on" ("different" in org tutorial docs) value needs to be used to create the appropriate set of conditions for this? For the definitions can have the rule that the only keyword which can be different is the `rank_on` (alt. name `different`) keyword - all others must be the same or blank.
 
 Example::
 
