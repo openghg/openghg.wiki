@@ -1,7 +1,7 @@
 Prototype
 =========
 
-Small prototype for how the ranks could be stored and interpreted
+Small prototype for how the ranks could be defined and interpreted. Could store as a csv file associated with the data.
 
 [Experiment_rank_opinions.py](https://github.com/user-attachments/files/22678293/Experiment_rank_opinions.py)
 
@@ -41,7 +41,7 @@ def combine_rank(start, end, ranks):
     rank_list.reverse()
 
     # Add entry which covers whole timerange
-    rank_list.append({"start": start, "end": end, "keys":None})
+    rank_list.append({"start": start, "end": end, "keys": None})
 
     # Create an output list of combined conditions
     combined_rank = []
@@ -201,6 +201,17 @@ def test_rank_top_layer():
     print("Expect: 1 condition. 100m covers 2012-01-01 - 2013-01-01")
     for row in output:
         print(row)
+```
+
+e.g. input to `combine_rank` function would be something like
+
+```
+    start = Timestamp("2012-01-01")  # Start of whole date range
+    end = Timestamp("2014-01-01")  # End of whole date range
+    ranks = [{"start":Timestamp("2012-01-01"), "end":Timestamp("2012-06-01"), "keys":{"inlet":"10m"}},
+            {"start":Timestamp("2012-01-01"), "end":Timestamp("2013-01-01"), "keys":{"inlet":"100m"}}] # defined conditions
+
+    output = combine_rank(start, end, ranks)
 ```
 
 Scenario 2 
@@ -526,10 +537,12 @@ def test_rank_with_gaps():
 Example csv input file to set ranks
 ===================================
 
+Example of csv file which contains the ranking rules. This could either be created by specifying the details manually (through `add_rank`) or potentially defined and read in to determine the ranks on the fly.
+
 [example_ranking_file.csv](https://github.com/user-attachments/files/22678479/example_ranking_file.csv)
 
 ```
-"# blank = ""all"" (or *)",,,,,,,
+# blank = ""all"" (or *)"
 site,species,inlet,instrument,network,rank_on,start_date,end_date
 hfd,,100m,,,inlet,,
 tac,,100m,,,inlet,,
@@ -538,10 +551,23 @@ bsd,,100m,GCMS,,instrument,,
 tac,co2,10m,,,inlet,01/01/2012,01/01/2013
 bsd,,100m,GCMD,,instrument,31/07/2021,01/03/2022
 bsd,,10m,,,inlet,03/02/2018,08/04/2019
-,,,,,,,
-,,,,,,,
-,,,,,,,
-,,,,,,,
-,,,,,,,
-,,,,,,,
 ```
+
+How do we turn this input / storage into the appropriate `ranks` input for the `combine_ranks` function? Seems like the "rank_on" ("different" in org tutorial docs) value needs to be used to create the appropriate set of conditions for this? Need to consider.
+
+Example::
+
+    view_data_ranks(site="tac")
+    
+    site    species    inlet    rank_on	start_date    end_date
+    tac     NaN        100m     inlet   NaN           NaN   
+    tac     co2        10m      inlet   2012-01-01    2013-01-01
+
+    -->
+
+    start = "2010-01-01"
+    end = "2015-01-01"
+    ranks = [
+             {"start": "2010-01-01", "end": "2015-01-01", "keys": {"inlet": "100m"}},
+             {"start": "2012-01-01", "end": "2013-01-01", "keys": {"inlet": "10m", "species": "co2"}},
+            ]
