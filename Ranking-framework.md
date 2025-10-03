@@ -1,6 +1,7 @@
-------------
 Ranking data
 ------------
+
+See branch [`ranking_update`](https://github.com/openghg/openghg/tree/ranking_update) for these details as well.
 
 Sometimes within the object store there will be multiple pieces of data which fulfill a similiar criteria but where one is preferred over the other in certain situations. The most common example of this is with measurements taken at sites where there multiple inlets at different heights. Having all data available is useful but it is often the case that the user will want to use the most representative data for a time period. Ranking is a way for users to rank data sets within a time period to apply that expert preference within an object store and to simplify the workflow for users of the data.
 
