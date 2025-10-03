@@ -537,7 +537,35 @@ def test_rank_with_gaps():
 Example csv input file to set ranks
 ===================================
 
-Example of csv file which contains the ranking rules. This could either be created by specifying the details manually (through `add_rank`) or potentially defined and read in to determine the ranks on the fly.
+Examples of csv file which contains the ranking rules. This could either be created by specifying the details manually (through `add_rank`) or potentially defined and read in to determine the ranks on the fly.
+
+Example related to Scenario 1
+-----------------------------
+Simple example csv file::
+
+    site,inlet,rank_on,start_date,end_date
+    tac,100m,inlet,2012-01-01,2013-01-01
+    tac,10m,inlet,2012-01-01,2012-06-01
+
+Example::
+
+    view_data_ranks()
+    
+    site    species    inlet    rank_on	start_date    end_date
+    tac     NaN        100m     inlet   2012-01-01    2013-01-01
+    tac     NaN        10m      inlet   2012-01-01    2012-06-01
+
+    -->
+
+    start = Timestamp("2012-01-01")
+    end = Timestamp("2013-01-01")
+    ranks = [
+             {"start": "2010-01-01", "end": "2015-01-01", "keys": {"inlet": "100m"}},
+             {"start": "2012-01-01", "end": "2013-01-01", "keys": {"inlet": "10m"}},
+            ]
+
+More general example
+--------------------
 
 [example_ranking_file.csv](https://github.com/user-attachments/files/22678479/example_ranking_file.csv)
 
@@ -565,8 +593,8 @@ Example::
 
     -->
 
-    start = "2010-01-01"
-    end = "2015-01-01"
+    start = Timestamp("2010-01-01")
+    end = Timestamp("2015-01-01")
     ranks = [
              {"start": "2010-01-01", "end": "2015-01-01", "keys": {"inlet": "100m"}},
              {"start": "2012-01-01", "end": "2013-01-01", "keys": {"inlet": "10m", "species": "co2"}},
