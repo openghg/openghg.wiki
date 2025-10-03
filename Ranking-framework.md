@@ -128,9 +128,10 @@ add_data_rank function (or add_data_rule, add_rank function?)
    - different keys (how does that work for inlet=53m etc...)
    - start_date and end_date (i.e. date range) BUT if they're not passed that's fine we should be able to infer from the data?
 
- - Can we use these inputs to grab all relevant data in the database? 
+ - Can we use these inputs to grab all relevant data in the database?
 
 > **QUESTION:** How do we grab the rules from the database to build up the stack? Seems like this could be a filtering and pandas question...?
+> **QUESTION:** To avoid strange conflicting rules, could check current values when using `add_data_rank` function - make sure the only value which is different is the keyword defined by `different` from current entries? Do we need this? Could just see if we could allow order to disentagle this.
 
 plot_rank_stack function
  - Do we want to allow largely keywords arguments here?
