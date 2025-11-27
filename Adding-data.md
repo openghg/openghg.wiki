@@ -661,67 +661,34 @@ title: storage
 ---
 classDiagram
     class Store {
-        - __bool__(self) bool
-        - __repr__(self) str
-        + insert(self, data, on_overlap) None
-        + update(self, data, on_nonoverlap) None
+        <<abstract>>
+        - \_\_bool__(self) bool
+        - \_\_repr__(self) str
+        + insert(self, data, on_overlap) None*
+        + update(self, data, on_nonoverlap) None*
         + upsert(self, data) None
-        + get(self) xr.Dataset
-        + clear(self) None
+        + get(self) xr.Dataset*
+        + clear(self) None*
         + overwrite(self, data) None
         + delete(self) None
         + copy_to(self, other) None
         + bytes_stored(self) int
     }
 
-    class VersionedStore {
-        - __bool__(self) bool
-        + has_data(self, version) bool
-        + bytes_stored(self) int
-    }
-
     class MemoryStore {
-        - __init__(self, data, append_dim, index_options) None
-        - __repr__(self) str
-        - __bool__(self) bool
+        - \_\_init__(self, data, append_dim, index_options) None
+        - \_\_repr__(self) str
+        - \_\_bool__(self) bool
         + clear(self) None
-        - _overlap_determiner(self) OverlapDeterminer
+        - \_overlap_determiner(self) OverlapDeterminer
         + insert(self, data, on_overlap) None
         + update(self, data, on_nonoverlap) None
         + get(self) xr.Dataset
         + bytes_stored(self) int
-    }
-
-    class VersionedMemoryStore {
-        - __init__(self, data, append_dim, index_options, default_version) None
-        + data(self) xr.Dataset | None
-        + data(self, value) None
-    }
-
-    class ZarrStore {
-        - __init__(self, zarr_store, append_dim, index_options, compressor, filters, encoding, **to_zarr_kwargs) None
-        + to_zarr_kwargs(self) dict
-        + to_zarr_kwargs(self, value) None
-        + store(self) ZST
-        - _overlap_determiner(self) OverlapDeterminer
-        - __bool__(self) bool
-        + clear(self) None
-        + bytes_stored(self) int
-        - _get(self, sort) xr.Dataset
-        + get(self) xr.Dataset
-        + insert(self, data, on_overlap) None
-        + update(self, data, on_nonoverlap) None
-    }
-
-    class VersionedZarrStore {
-        - __init__(self, factory, versions, append_dim, index_options, compressor, filters, encoding, **to_zarr_kwargs) None
-        - _store(self) ZST
-        - _store(self, value) None
-        + copy_to_version(self, v) None
     }
 
     class OverlapDeterminer {
-        - __init__(self, index, **index_options) None
+        - \_\_init__(self, index, **index_options) None
         + overlaps(self, other) npt.NDArray[np.bool_]
         + nonoverlaps(self, other) npt.NDArray[np.bool_]
         + has_overlaps(self, other) bool
@@ -730,27 +697,115 @@ classDiagram
         + select_nonoverlaps(self, ds, dim) xr.Dataset
     }
 
-    Store --|> `abc.ABC`
+    class VersionedStore {
+        - \_\_bool__(self) bool
+        + has_data(self, version) bool
+        + bytes_stored(self) int
+    }
 
-    VersionedStore --|> Store
+    class VersionedMemoryStore {
+        - \_\_init__(self, data, append_dim, index_options, default_version) None
+        + data(self) xr.Dataset | None
+        + data(self, value) None
+    }
 
-    VersionedStore --|> `openghg.util._versioning.Versioning`
+    class ZarrStore ~ZST~ {
+        - \_\_init__(self, zarr_store, append_dim, index_options, compressor, filters, encoding, **to_zarr_kwargs) None
+        + to_zarr_kwargs(self) dict
+        + to_zarr_kwargs(self, value) None
+        + store(self) ZST
+        - \_overlap_determiner(self) OverlapDeterminer
+        - \_\_bool__(self) bool
+        + clear(self) None
+        + bytes_stored(self) int
+        - \_get(self, sort) xr.Dataset
+        + get(self) xr.Dataset
+        + insert(self, data, on_overlap) None
+        + update(self, data, on_nonoverlap) None
+    }
 
-    MemoryStore --|> Store
+    class VersionedZarrStore {
+        - \_\_init__(self, factory, versions, append_dim, index_options, compressor, filters, encoding, **to_zarr_kwargs) None
+        - \_store(self) ZST
+        - \_store(self, value) None
+        + copy_to_version(self, v) None
+    }
+
+    VersionedStore ..|> Store
+
+    VersionedStore --|> openghg.util._versioning.Versioning
+
+    MemoryStore ..|> Store
 
     VersionedMemoryStore --|> VersionedStore
 
-    VersionedMemoryStore --|> `SimpleVersioning[xr.Dataset | None]`
+    VersionedMemoryStore --|> SimpleVersioning
 
     VersionedMemoryStore --|> MemoryStore
 
-    ZarrStore --|> Store
-
-    ZarrStore --|> `Generic[ZST]`
+    ZarrStore ..|> Store
 
     VersionedZarrStore --|> VersionedStore
 
-    VersionedZarrStore --|> `SimpleVersioning[ZST]`
+    VersionedZarrStore --|> SimpleVersioning
 
-    VersionedZarrStore --|> `ZarrStore[ZST]`
+    VersionedZarrStore --|> ZarrStore
+```
+
+```mermaid
+---
+title: _versioning.py
+---
+classDiagram
+    class HasDelete {
+        <<interface>>
+        + delete(self) None
+    }
+
+    class Versioning {
+        <<abstract>>
+        + versions(self) list[str]*
+        + current_version(self) str*
+        + checkout_version(self, v) None*
+        + create_version(self, v, checkout, copy_current) None*
+        + delete_version(self, v) None*
+        + remember_current_version(self) Iterator[None]
+    }
+
+    class SimpleVersioning ~T~ {
+        - \_\_init__(self, factory, versions, **kwargs) None
+        + versions(self) list[str]
+        + current_version(self) str
+        - \_current(self) T
+        - \_current(self, value) None
+        + checkout_version(self, v) None
+        + copy_to_version(self, v) None
+        + create_version(self, v, checkout, copy_current) None
+        + delete_version(self, v) None
+        + delete_all_versions(self) None
+    }
+
+    class VersionError
+
+    class VersionedDict {
+        - \_\_init__(self, iterable) None
+        + data(self) dict
+    }
+
+    class VersionedList {
+        - \_\_init__(self, iterable) None
+        + data(self) list
+    }
+
+    VersionError --|> Exception
+
+    SimpleVersioning ..|> Versioning
+
+    VersionedList --|> SimpleVersioning
+
+    VersionedList --|> collections.UserList
+
+    VersionedDict --|> SimpleVersioning
+
+    VersionedDict --|> collections.UserDict
 ```
