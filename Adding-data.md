@@ -649,3 +649,108 @@ but if you want to save the current state of the data source, use
 -   You can't :(
 -   This could be faciliated by making a new version and copying an old
     version to the new one.
+
+# Status of Issue 881
+
+## Class diagrams for storage submodule
+
+Updated Thu, 27 Nov 2025:
+```mermaid
+---
+title: storage
+---
+classDiagram
+    class Store {
+        - __bool__(self) bool
+        - __repr__(self) str
+        + insert(self, data, on_overlap) None
+        + update(self, data, on_nonoverlap) None
+        + upsert(self, data) None
+        + get(self) xr.Dataset
+        + clear(self) None
+        + overwrite(self, data) None
+        + delete(self) None
+        + copy_to(self, other) None
+        + bytes_stored(self) int
+    }
+
+    class VersionedStore {
+        - __bool__(self) bool
+        + has_data(self, version) bool
+        + bytes_stored(self) int
+    }
+
+    class MemoryStore {
+        - __init__(self, data, append_dim, index_options) None
+        - __repr__(self) str
+        - __bool__(self) bool
+        + clear(self) None
+        - _overlap_determiner(self) OverlapDeterminer
+        + insert(self, data, on_overlap) None
+        + update(self, data, on_nonoverlap) None
+        + get(self) xr.Dataset
+        + bytes_stored(self) int
+    }
+
+    class VersionedMemoryStore {
+        - __init__(self, data, append_dim, index_options, default_version) None
+        + data(self) xr.Dataset | None
+        + data(self, value) None
+    }
+
+    class ZarrStore {
+        - __init__(self, zarr_store, append_dim, index_options, compressor, filters, encoding, **to_zarr_kwargs) None
+        + to_zarr_kwargs(self) dict
+        + to_zarr_kwargs(self, value) None
+        + store(self) ZST
+        - _overlap_determiner(self) OverlapDeterminer
+        - __bool__(self) bool
+        + clear(self) None
+        + bytes_stored(self) int
+        - _get(self, sort) xr.Dataset
+        + get(self) xr.Dataset
+        + insert(self, data, on_overlap) None
+        + update(self, data, on_nonoverlap) None
+    }
+
+    class VersionedZarrStore {
+        - __init__(self, factory, versions, append_dim, index_options, compressor, filters, encoding, **to_zarr_kwargs) None
+        - _store(self) ZST
+        - _store(self, value) None
+        + copy_to_version(self, v) None
+    }
+
+    class OverlapDeterminer {
+        - __init__(self, index, **index_options) None
+        + overlaps(self, other) npt.NDArray[np.bool_]
+        + nonoverlaps(self, other) npt.NDArray[np.bool_]
+        + has_overlaps(self, other) bool
+        + has_nonoverlaps(self, other) bool
+        + select_overlaps(self, ds, dim) xr.Dataset
+        + select_nonoverlaps(self, ds, dim) xr.Dataset
+    }
+
+    Store --|> `abc.ABC`
+
+    VersionedStore --|> Store
+
+    VersionedStore --|> `openghg.util._versioning.Versioning`
+
+    MemoryStore --|> Store
+
+    VersionedMemoryStore --|> VersionedStore
+
+    VersionedMemoryStore --|> `SimpleVersioning[xr.Dataset | None]`
+
+    VersionedMemoryStore --|> MemoryStore
+
+    ZarrStore --|> Store
+
+    ZarrStore --|> `Generic[ZST]`
+
+    VersionedZarrStore --|> VersionedStore
+
+    VersionedZarrStore --|> `SimpleVersioning[ZST]`
+
+    VersionedZarrStore --|> `ZarrStore[ZST]`
+```
