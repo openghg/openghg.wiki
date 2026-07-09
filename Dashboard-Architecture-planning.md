@@ -1,3 +1,134 @@
+# Greenhouse Gas Emissions Dashboard Data Processing Pipeline
+
+## Overview
+
+This document describes the proposed automated data processing pipeline for the **Greenhouse Gas Emissions Dashboard**, replacing the current manual workflow.
+
+At present, the processing pipeline relies on **federated model execution**. Individual research groups execute atmospheric inversion models on their respective HPC infrastructures and publish the resulting NetCDF (`.nc`) datasets to the **JASMIN/ICOS data facility**. These datasets are then manually processed using Python scripts to generate dashboard-compatible data products.
+
+The proposed workflow automates the entire post-processing pipeline—from the publication of model outputs to the deployment of processed data on the dashboard.
+
+---
+
+## Current Workflow
+
+The existing process consists of the following steps:
+
+1. Research groups execute inversion models on their local HPC systems.
+2. Model outputs are exported as NetCDF (`.nc`) files.
+3. The files are published to the JASMIN/ICOS data facility.
+4. Python scripts are executed manually to:
+   - Extract relevant variables
+   - Convert datasets into dashboard-compatible formats
+   - Generate visualisation assets
+5. Processed (json data) is committed to the dashboard repository and published.
+
+This manual process introduces delays and requires repeated human intervention for each model update.
+
+---
+
+## Proposed Automated Workflow
+
+The proposed architecture uses **GitHub Actions** to automate the complete post-processing pipeline.
+
+Whenever a new or updated NetCDF file is detected, a GitHub Actions workflow is triggered to process the data automatically. The pipeline executes multiple independent runners in parallel before triggering the dashboard build and deployment.
+
+## Dashboard Data Products
+
+The dashboard consists of three primary data products:
+
+1. **Emissions Time Series**
+2. **Spatial Flux Maps**
+3. **Sector-wise Emission Breakdown**
+
+Each product is generated independently to improve scalability and reduce processing time.
+
+---
+
+## Workflow Components
+
+### Runner 1 — NetCDF to Emissions JSON
+
+This workflow processes the NetCDF outputs from all supported inversion models.
+
+**Responsibilities**
+
+- Read model output NetCDF files
+- Extract time-series emission variables
+- Convert data into a lightweight **Emissions JSON** format
+- Store the generated JSON in the dashboard repository
+
+**Output**
+
+```text
+emissions.json
+```
+
+---
+
+### Runner 2 — NetCDF to Sector JSON
+
+This workflow executes in parallel with Runner 1.
+
+**Responsibilities**
+
+- Extract sector- or category-specific emissions
+- Transform model outputs into a standardized structure
+- Generate **Sector JSON** files for dashboard visualizations
+
+**Output**
+
+```text
+sector.json
+```
+
+---
+
+### Runner 3 — Flux Map Generation
+
+This workflow generates the spatial visualization assets.
+
+The existing **Fluxie** processing pipeline is reused to create interactive HTML-based emissions maps.
+
+**Responsibilities**
+
+- Generate spatial flux maps
+- Produce interactive HTML outputs
+- Store generated map assets in the dashboard repository
+
+**Output**
+
+```text
+map.html
+```
+
+---
+
+## Dashboard Deployment
+
+Once all three runners complete successfully, a final workflow is triggered.
+
+This workflow invokes the existing build pipeline already configured in the **GEMMA Dashboard** repository. The build process consumes the generated JSON files and map assets, rebuilding the dashboard with the latest emissions data.
+
+---
+
+## Benefits
+
+The proposed pipeline provides several advantages over the current manual workflow:
+
+- Fully automated post-processing
+- Parallel execution of independent tasks
+- Faster dashboard updates
+- Reduced manual intervention
+- Improved reproducibility
+- Scalable architecture for additional inversion models
+- Consistent data formats across all dashboard components
+
+---
+
+
+
+
 # Current Structure (Steps for automisation)
 
 
