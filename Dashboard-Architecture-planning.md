@@ -190,6 +190,31 @@ graph LR
 style runners fill:#F2EEF8,stroke:#8A98A8,stroke-width:1px
 style runners2 fill:#F2EEF8,stroke:#8A98A8,stroke-width:1px
 ```
+
+## Automated Model Execution and Dashboard Publishing
+
+The automated execution pipeline streamlines the generation and publication of greenhouse gas inversion results, ensuring that new model outputs are made available on the dashboard with minimal manual intervention.
+
+A scheduled **cron** or **systemd timer** initiates the workflow by submitting inversion and post-processing jobs to the **JASMIN Slurm** scheduler. The scheduler allocates the required computational resources and executes the selected inversion models.
+
+During execution, each model retrieves the necessary input datasets—including observations, atmospheric footprints, prior emissions, and boundary conditions—from the **OpenGHG** data stores. After completing the inversion, the models generate both raw outputs and derived products required for visualization and analysis.
+
+The outputs are then passed to the **OpenGHG Dashboard Publisher**, which performs a series of automated checks, including schema validation, quality control (QC), and provenance recording to ensure consistency and reproducibility across all published datasets.
+
+Once validated, the publisher uploads the processed outputs to the dashboard's **Amazon S3** storage. Each run is stored in a dedicated directory (for example, `runs/<run_id>/`), alongside a `manifest.json` describing the available products. Finally, the `latest.json` file is updated, allowing downstream applications to identify the most recent successful model run.
+
+The **AWS Amplify** hosted dashboard periodically polls the `latest.json` file (typically every **30–120 seconds**). If a newer run is detected, the dashboard retrieves only the updated products instead of downloading the entire dataset, reducing bandwidth usage and improving loading performance.
+
+### Workflow Summary
+
+1. A scheduled **cron/systemd** task triggers the workflow.
+2. Jobs are submitted to the **JASMIN Slurm** scheduler.
+3. Models retrieve observations and input datasets from **OpenGHG**.
+4. Inversion models execute and generate raw and processed outputs.
+5. The **Dashboard Publisher** validates the outputs, performs QC, and records provenance metadata.
+6. Processed products, manifests, and metadata are uploaded to the **S3 dashboard bucket**.
+7. The **AWS Amplify** dashboard detects updates through `latest.json` and loads only the newly published products.
+
 # Evolved Architecture (Live Dashboard)
 
 ```mermaid
