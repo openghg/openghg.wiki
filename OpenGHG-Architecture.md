@@ -1,8 +1,26 @@
 OpenGHG is a framework to standardise, store, analyse and visualise gas species and ancillary data. This has been built around collecting together details needed to be able to run a top-down inversion model to produce emissions estimates.
 
+At a high level, its flow is:
+
+```text
+External data → standardise → typed store/object store → search/retrieve → analysis/transform/export
+```
+
+Its main areas are:
+
+- `standardise/`: parsers and converters for many source formats — surface and column observations, fluxes, footprints, meteorology, boundary conditions, and model output — into OpenGHGs common data/metadata conventions.
+- `transform/`: parsers for databases - includes regridding and source-specific transformations for fluxes and boundary conditions into OpenGHGs common data/metadata conventions. Similar to standardise but allows creation of many different datasources based on inputs.
+- `store/` and `objectstore/`: data-type-specific stores (`ObsSurface`, `Flux`, `Footprints`, `BoundaryConditions`, etc.), backed by an object store plus metadata index. This supports versioning, metadata queries, updates, and integrity checks.
+- `retrieve/`: searches the local configured stores and currently fetches supported remote sources such as ICOS, CEDA, and ECMWF.
+- `analyse/`: aligns datasets in time/space and performs model-oriented operations, notably combining atmospheric transport footprints with emissions fluxes to produce modelled observations.
+- `datapack/`: packages exported data, currently for observation data (obspack)
+- `dataobjects/`: user-facing layer of lightweight containers that group an xarray.Dataset with its OpenGHG metadata for retrieval from an object store
+- `storage/`: lower-level storage machinery.
+- `util/`: configuration, validation, units, species/site/inlet normalisation, logging, download, and CLI helpers.
+
 # Storing data
 
-Submodules: `store`, `standardise`, `transform`, `objectstore`, `retrieve`
+Submodules: `standardise`, `transform`, `store`, `objectstore`, `storage`, `retrieve`
 
 ## Object store
 
@@ -142,3 +160,5 @@ There is some ability to update details surrounding the data within the object s
 For more details see: **Add more details in an updating data wiki section**
 
 Current documentation details: [Managing data](https://github.com/openghg/openghg/blob/devel/doc/source/tutorials/local/Managing_object_store/Managing_data.rst)
+
+*Authors: Members of the OpenGHG team, with Codex (ChatGPT). For summary at the top of the page the assistance level was agent-assisted, the rest was self-written.*
